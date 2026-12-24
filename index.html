@@ -49,6 +49,9 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ball)}
 .tag p:first-child{border-radius:6px 6px 0 0;padding-top:4px}.tag p:last-child{border-radius:0 0 6px 6px;padding-bottom:4px}
 .tag{margin-top:-24px}.tag b{font-size:16px;color:var(--ball);font-variant-numeric:tabular-nums}.tag #hh.up{color:#ff6a55}.tag #hh.down{color:#6cc3ff}
 .tag.l p{margin-left:-122px}
+.busy .tag{margin-top:-16px}.busy .tag p{margin-left:9px;padding:0 6px;font-size:11px;line-height:1.4;gap:6px;min-width:0;background:#101412b8}.busy .tag b{font-size:12.5px}
+.busy .tag p:first-child{padding-top:2px}.busy .tag p:last-child{padding-bottom:2px}
+.busy .tag.l{margin-left:-9px}.busy .tag.l p{margin-left:0;transform:translateX(-100%)}
 .cad,.hn{position:absolute;background:#101412e0;border-radius:8px;pointer-events:none}
 .cad{right:7px;bottom:7px;padding:4px 12px 6px;text-align:right}.cad span{display:block;font-size:13px;line-height:1.3;color:var(--soft)}.cad b{font-size:26px;white-space:nowrap}
 .hn{left:7px;top:7px;padding:4px 12px 5px;font-size:14px;line-height:1.3}
@@ -282,8 +285,8 @@ const stage=()=>make(['dir','up','down','long'][Math.random()*4|0],false,Math.ra
 /* 스코어: 홀인 −1, 컨시드 파 0. 둘 다 아니면 pass=false */
 const CD=[0,.5,1,1.5,2],inCd=(r,cd)=>cd>0&&Math.round(r.left*100)<=cd*100,judge=(r,cd)=>{r.pt=r.holed?-1:0;r.pass=r.holed||inCd(r,cd)};
 const sc=v=>v<0?'−'+-v:String(v),recK=(lv,cd)=>lv+'/'+cd,cdT=v=>v?v+'m':'없음';
-let auto=0;const goNext=()=>{clearTimeout(auto);G.i++;nextG()},stopG=()=>{clearTimeout(auto);G.ph='end';render()};
-function nextG(){clearTimeout(auto);G.at=performance.now();G.q=stage();G.c=ctl(G.q);G.ph='aim';G.r=null;G.t=lim();render()}
+const goNext=()=>{G.i++;nextG()},stopG=()=>{G.ph='end';render()};
+function nextG(){G.at=performance.now();G.q=stage();G.c=ctl(G.q);G.ph='aim';G.r=null;G.t=lim();render()}
 const lim=()=>LV.find(l=>l[0]===G.lv)[1];
 
 /* ---- 치기 ---- */
@@ -457,7 +460,7 @@ function render(){const g=view==='game',s=cur(),playing=view==='practice'||g&&['
  $('free').hidden=view!=='practice'||drill!=='free';
   $('menu').hidden=!(g&&G.ph==='menu');$('end').hidden=!(g&&G.ph==='end');$('play').hidden=!playing;$('setbar').hidden=!setOpen||busy;
   $('green').value=S.green;$('form').value=S.form;$('easy').checked=S.easy;$('flow').checked=S.flow;$('snd').checked=S.snd;$('green').disabled=S.form==='lee';
-  if(view==='practice')$('chips').innerHTML=DR.map(([k,n])=>{const a=k==='down'?S.st.down.concat(S.st.long):S.st[k];return`<button data-k="${k}" aria-pressed="${k===drill}">${n}${a&&a.length?`<small>${Math.round(a.filter(v=>v).length/a.length*100)}%</small>`:''}</button>`}).join('');
+  if(view==='practice')$('chips').innerHTML=DR.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===drill}">${n}</button>`).join('');
   if(view==='guide')guide();
   if(g&&G.ph==='menu')$('cs').innerHTML=CD.map(v=>`<button data-c="${v}" aria-pressed="${v===S.conc}">${cdT(v)}</button>`).join('');if(g&&G.ph==='menu')$('lv').innerHTML=LV.map(([k,,t,n])=>`<button data-l="${k}" ${k==='free'?'class="go"':''}><span class="num">${t}</span><span>${n}</span><span style="font-size:14px">${(b=>b?`최고 ${sc(b.score)} (${b.st}개)`:'기록 없음')(S.rec[recK(k,S.conc)])}</span></button>`).join('');
   if(g&&G.ph==='end')endG();
@@ -469,7 +472,7 @@ function render(){const g=view==='game',s=cur(),playing=view==='practice'||g&&['
   $('aim').hidden=$('live').hidden=lockD;$('powbox').hidden=lockP;$('inp').hidden=done;$('res').hidden=!done;$('hint').hidden=g;$('stop').hidden=!g;$('stop').disabled=s.ph!=='aim';
   $('hit').disabled=s.ph!=='aim';$('hint').disabled=s.ph!=='aim';$('sol').innerHTML=!g&&s.show?steps(q):'';
   $('mat').style.display=lockD?'none':'';if(s.ph==='roll')$('sol').innerHTML='';map(q);live();if(g)tickUI();
-  if(done){draw(s,s.r.end);result(s,g);clearTimeout(auto);if(g&&s.r.pass)auto=setTimeout(()=>{if(view==='game'&&G.ph==='done'&&G.r===s.r&&!document.hidden)goNext()},2000)}}
+  if(done){draw(s,s.r.end);result(s,g)}}
 function result(s,g){const r=s.r,q=s.q,c=s.c,why=[];
   if(!r.powOK||!r.holed&&Math.abs(r.over)>.4)why.push(r.over<0?`${f1(-r.over)}m 덜 쳤습니다.`:`공식보다 ${f1(r.over)}m 더 쳤습니다.`);
   if(!r.latOK)why.push(`방향이 ${r.miss>0?'오른쪽':'왼쪽'}으로 ${f1(Math.abs(r.miss))}컵 벗어났습니다.`);
@@ -516,7 +519,7 @@ $('aim').onclick=e=>{const b=e.target.closest('button');if(b&&cur().ph==='aim'){
 const setP=v=>{if(cur().ph==='aim'){cur().c.hit=clamp(half(v),1,35);live()}};
 $('pow').oninput=e=>setP(+e.target.value);$('pm').onclick=()=>setP(cur().c.hit-.5);$('pp').onclick=()=>setP(cur().c.hit+.5);
 $('hint').onclick=()=>{P.show=!P.show;render()};
-/* 자동으로 넘어간 직후의 누름은 '다음 스테이지'를 누르려던 것이므로 무시한다 */
+/* '다음 스테이지'를 두 번 눌러도 같은 자리의 퍼팅하기가 눌리지 않게 잠깐 무시한다 */
 $('hit').onclick=()=>{const s=cur();if(s===G&&performance.now()-G.at<600)return;if(s===P&&drill==='dir')s.c.hit=need(s.q.d,s.q.h);if(s===P&&['up','down'].includes(drill))s.c.side=0;shoot()};
 $('res').onclick=e=>{const i=e.target.id;if(i==='again'){P.ph='aim';P.r=null;P.show=false;render()}
   if(i==='quit')stopG();if(i==='re2')startG(G.lv);
@@ -530,7 +533,7 @@ $('snd').onchange=e=>{S.snd=e.target.checked;save();if(S.snd){wake();setTimeout(
 $('flow').onchange=e=>{S.flow=e.target.checked;save();render()};
 $('easy').onchange=e=>{S.easy=e.target.checked;save();newP()};
 const FI=['d','h','s','c'];for(const p of['f']){if(S[p])FI.forEach((i,n)=>$(p+i).value=S[p][n]);FI.forEach(i=>$(p+i).addEventListener('input',()=>{const e=$(p+'h');if(+e.value>1)e.value=1;if(+e.value<0)e.value=0;S[p]=FI.map(j=>$(p+j).value);save();newP()}))}
-function route(){const h=location.hash.slice(1),was=view;view=['practice','game','calc','guide'].includes(h)?h:'practice';for(const s of[P,G])if(s.ph==='roll'){cancelAnimationFrame(raf);s.ph='done';cv.style.transform=''}if(was==='game'&&view!=='game'){clearTimeout(auto);G.ph='menu'}render()}
+function route(){const h=location.hash.slice(1),was=view;view=['practice','game','calc','guide'].includes(h)?h:'practice';for(const s of[P,G])if(s.ph==='roll'){cancelAnimationFrame(raf);s.ph='done';cv.style.transform=''}if(was==='game'&&view!=='game'){G.ph='menu'}render()}
 addEventListener('hashchange',()=>{setOpen=false;route();document.querySelector('main').scrollTop=0});
 $('gear').onclick=()=>{setOpen=!setOpen;render()};cv.onclick=()=>{if(cur().ph==='roll')skip++};
 const ro=new ResizeObserver(()=>{const s=cur();if(!$('play').hidden&&s.ph!=='roll')draw(s,s.ph==='done'?s.r.end:null)});ro.observe(cv);
