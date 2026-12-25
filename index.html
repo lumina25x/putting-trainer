@@ -142,6 +142,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ball)}
 #guide h2{font-size:27px;margin-bottom:10px}
 #guide p{margin:0 0 10px}
 #guide summary{min-height:44px;display:flex;align-items:center;gap:8px;font-weight:500;cursor:pointer;color:var(--soft)}#guide summary::before{content:'▸'}#guide details[open] summary::before{content:'▾'}
+#guide .mt0{display:block;width:100%;border-radius:12px}
 #guide a{color:var(--ball)}
 .steps{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .steps li{background:#fff;color:#13291f;border-radius:14px;padding:13px 16px}
@@ -206,6 +207,18 @@ th{color:var(--soft);font-weight:500;font-size:14px}
 <li><b class="num">컵 ÷ 거리 = 칸</b>6m에 3컵이면 반 칸. 오르막이라도 실제 거리로 나눕니다.</li>
 <li><b class="num">끝에서 그만큼 떼기</b>조준할 쪽 끝에서 그 칸만큼 떼어 공을 놓고, 그 끝으로 칩니다.</li>
 <li><b class="num">높이는 0을 떼고 더하기</b>0.20은 2m. 오르막은 더하고 내리막은 뺍니다.</li></ol></section>
+<section><h2>공 놓는 자리</h2>
+<svg class="mt0" viewBox="0 0 360 186" role="img" aria-label="타석 매트 그림. 러프 끝선에서 공 한 개만큼 안쪽, 줄무늬 경계선 위에 공을 놓는다">
+<rect width="360" height="166" fill="#4c8a2b"/><rect y="64" width="360" height="17" fill="#2c4a1e"/><rect y="81" width="360" height="17" fill="#4c8a2b"/><rect y="98" width="360" height="17" fill="#2c4a1e"/><rect y="115" width="360" height="17" fill="#4c8a2b"/><rect y="132" width="360" height="17" fill="#2c4a1e"/><rect y="149" width="360" height="17" fill="#4c8a2b"/>
+<rect width="81" height="56" fill="#5d6b2a"/><rect x="81" width="139" height="56" fill="#26331a"/><rect x="220" width="140" height="56" fill="#e3d8d2"/>
+<rect y="166" width="360" height="20" fill="#082619"/>
+<g font-weight="700" text-anchor="middle"><text x="40" y="33" font-size="13" fill="#fff">← 스크린</text><text x="150" y="35" font-size="19" fill="#fff">러프</text><text x="290" y="35" font-size="19" fill="#2a2320">벙커</text><text x="290" y="121" font-size="19" fill="#fff">페어웨이</text></g>
+<circle cx="199" cy="81" r="8.5" fill="#0a0d08"/><text x="212" y="86" font-size="12" fill="#fff">고무 티</text>
+<path d="M81 0V166M96 0V166" stroke="#fff" stroke-width="1.2"/>
+<circle cx="88.5" cy="115" r="7" fill="#ffffff55"/><circle cx="103.5" cy="115" r="7" fill="#fff"/>
+<path d="M126 115H114M118 111l-4 4 4 4" stroke="#ffe34d" stroke-width="2" fill="none"/><text x="130" y="119.5" font-size="13" font-weight="700" fill="#ffe34d">여기</text>
+<text x="81" y="180" font-size="12" text-anchor="middle" fill="#fff">러프 끝선</text></svg>
+<p style="margin-top:8px">러프 끝선에서 공 한 개 안쪽, 줄 위에 놓습니다.</p></section>
 <section><h2>높이 계산</h2>
 <table><thead><tr><th>그린</th><th>오르막</th><th>내리막</th></tr></thead><tbody>
 <tr><td>매우 빠름</td><td>× 1.5</td><td>0.30부터 × 1.3</td></tr>
