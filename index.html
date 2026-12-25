@@ -28,9 +28,8 @@ button:active{filter:brightness(1.2)}
 button:disabled,select:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--ball);outline-offset:-3px}
 .go{background:var(--ball);color:#1d1a00;font-weight:700;font-size:18px}
-#gear svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-#gear.ic{width:44px;padding:0;display:grid;place-items:center}
-#gear{flex:none;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft)}
+#gear svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+#gear{flex:none;width:44px;padding:0;display:grid;place-items:center;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft)}
 #gear[aria-expanded=true]{background:var(--ink);color:var(--deep)}
 select,input[type=number]{min-height:44px;background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:16px}
 .set{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:var(--panel);border-radius:12px;padding:12px;margin-bottom:8px;font-size:14px}
@@ -152,11 +151,11 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font
 th,td{padding:8px 5px;border-bottom:1px solid var(--line);text-align:left}
 th{color:var(--soft);font-weight:500;font-size:14px}
 .tips{margin:0;padding-left:20px;display:grid;gap:8px}
-@media(max-width:345px){header{padding-inline:8px;gap:4px}.chips{gap:3px}.chips button{font-size:13px;padding-inline:0}#gear.ic{width:38px}}
+@media(max-width:345px){header{padding-inline:8px;gap:4px}.chips{gap:3px}.chips button{font-size:13px;padding-inline:0}#gear{width:38px}}
 @media(max-height:750px){.pad{grid-template-columns:repeat(6,minmax(0,1fr))}.pad button{min-height:48px}.pad .w{font-size:14px}.screen{flex-basis:210px}#mat{max-height:98px}.play{gap:5px}
 .free:not([hidden])~.play:has(#pull:not([hidden])) .screen{flex-basis:176px}.free:not([hidden])~.play #pull:not([hidden]){height:98px}.free:not([hidden])~.play:has(#pull:not([hidden])) #live{display:none}}
 </style></head><body>
-<div class="app"><header><h1>한 칸 퍼팅 연습장</h1><div class="chips" id="chips" role="group" aria-label="연습 종류"></div><button id="gear" aria-expanded="false" aria-controls="setbar">설정</button></header>
+<div class="app"><header><h1>한 칸 퍼팅 연습장</h1><div class="chips" id="chips" role="group" aria-label="연습 종류"></div><button id="gear" aria-expanded="false" aria-controls="setbar" aria-label="설정" title="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.1 5.0L10.3 2.1L13.7 2.1L13.9 5.0L15.6 5.6L17.8 3.8L20.2 6.2L18.4 8.4L19.0 10.1L21.9 10.3L21.9 13.7L19.0 13.9L18.4 15.6L20.2 17.8L17.8 20.2L15.6 18.4L13.9 19.0L13.7 21.9L10.3 21.9L10.1 19.0L8.4 18.4L6.2 20.2L3.8 17.8L5.6 15.6L5.0 13.9L2.1 13.7L2.1 10.3L5.0 10.1L5.6 8.4L3.8 6.2L6.2 3.8L8.4 5.6Z"/><circle cx="12" cy="12" r="3.2"/></svg></button></header>
 <main>
 <div class="set" id="setbar">
 <label>그린 빠르기<select id="green"><option value="vf">매우 빠름</option><option value="f">빠름</option><option value="sf">약간 빠름</option><option value="n">보통</option></select></label>
@@ -192,7 +191,7 @@ th{color:var(--soft);font-weight:500;font-size:14px}
 <section class="menu" id="stats"></section>
 
 <section id="calc" aria-label="퍼팅 계산기">
-<div class="out" aria-live="polite"><div><span>칠 거리</span><b class="num" id="kn"></b></div><div><span id="ksl"></span><b class="num" id="ks"></b></div><p id="kt"></p></div>
+<div class="out" aria-live="polite"><div><span id="kg"></span><b class="num" id="kn"></b></div><div><span id="ksl"></span><b class="num" id="ks"></b></div><p id="kt"></p></div>
 <svg id="kmat" class="mat" viewBox="0 0 360 140" role="img" aria-label="공 놓을 자리"></svg>
 <button id="kp" aria-pressed="false">길게 쳐서 넣기 (1&amp;1)</button>
 <div class="kf"><button id="kd" data-f="d"><span>남은 거리</span><b class="num"></b></button><button id="kh" data-f="h"><span>높이</span><b class="num"></b></button><button id="ku"><span>경사</span><b class="num"></b></button></div>
@@ -501,7 +500,7 @@ function live(){const s=cur(),c=s.c,q=s.q,pr=s===P,k=cellsOf(c);
 function render(){const g=view==='game',s=cur(),playing=view==='practice'||g&&['aim','roll','done'].includes(G.ph),busy=g&&playing;document.body.className=busy?'busy':'';
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('guide').hidden=view!=='guide';$('calc').hidden=view!=='calc';$('chips').hidden=view!=='practice';document.querySelector('h1').hidden=view==='practice';document.querySelector('header').hidden=busy;
-  $('gear').className=view==='practice'?'ic':'';$('gear').setAttribute('aria-label','설정');$('gear').innerHTML=view==='practice'?'<svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>':(S.form==='lee'?'20% 공식':{vf:'매우 빠름',f:'빠름',sf:'약간 빠름',n:'보통'}[S.green]+` · ${mult(1)}배`);$('gear').setAttribute('aria-expanded',setOpen);if(view==='calc')calc();
+  $('gear').setAttribute('aria-expanded',setOpen);if(view==='calc')calc();
  $('free').hidden=view!=='practice'||drill!=='free';
   $('menu').hidden=!(g&&G.ph==='menu');$('end').hidden=!(g&&G.ph==='end');$('play').hidden=!playing;$('setbar').hidden=!setOpen||busy;
   $('green').value=S.green;$('form').value=S.form;$('flow').checked=S.flow;$('snd').checked=S.snd;$('pullc').checked=S.pull;$('how').hidden=!S.pull;
@@ -543,7 +542,7 @@ const cm=v=>(+v||0)/100;
 function calc(){const k=S.k,d=cm(k.d),h=cm(k.h)*k.u;let c=k.c,plus=0,tip='';
   if(k.p&&d){if(d<=3.5){tip=`${f1(c)}컵의 절반만 보고 1m 길게`;c/=2;plus=1}else if(d<=7.5){tip=c>1?'1컵 덜 보고 1m 길게':'1m 길게';c=c>1?c-1:c;plus=1}else tip='7m가 넘어 정석대로 계산'}
   const n=d?need(d,h)+plus:0,cells=d?c/d:0,x=k.s*(1-cells),t=[];
-  $('kn').textContent=d?(n>=.5?f1(n)+'m':'살짝'):'–';$('ksl').textContent=c&&d?`${k.s<0?'왼쪽':'오른쪽'} 끝에서`:'공 위치';$('ks').textContent=!d?'–':c?cells.toFixed(cells<.1?2:1).replace(/\.0$/,'')+'칸':'똑바로';
+  $('kg').textContent=`칠 거리 (${{vf:'매우 빠름',f:'빠름',sf:'약간 빠름',n:'보통'}[S.green]})`;$('kn').textContent=d?(n>=.5?f1(n)+'m':'살짝'):'–';$('ksl').textContent=c&&d?`${k.s<0?'왼쪽':'오른쪽'} 끝에서`:'공 위치';$('ks').textContent=!d?'–':c?cells.toFixed(cells<.1?2:1).replace(/\.0$/,'')+'칸':'똑바로';
   if(!d)t.push('남은 거리를 입력하세요.');else{if(tip)t.push(tip);if(n>=.5)t.push(`볼스피드 약 ${speed(n).toFixed(1)}`);if(k.c>=6)t.push(`${clubT(k.c)} = ${f1(k.c)}컵`);if(c)t.push(`${f1(cells*10)}도`,`방향키만 쓰면 ${Math.round(cells*20)}번`);if(cells>2)t.push('매트 범위를 넘으니 방향키를 쓰세요')}
   $('kt').textContent=t.join(' · ');$('kmat').innerHTML=matSvg({x:c?clamp(x,-1.35,1.35):0,side:c?k.s:0},0,false,c&&d?`공을 여기 놓고 ${k.s<0?'왼쪽':'오른쪽'} 끝으로`:'가운데 줄에서 똑바로');
   $('kp').setAttribute('aria-pressed',k.p);$('kd').lastChild.textContent=d.toFixed(2)+'m';$('kh').lastChild.textContent=cm(k.h).toFixed(2);$('kd').className=kf==='d'?'on':'';$('kh').className=kf==='h'?'on':'';
