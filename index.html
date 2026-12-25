@@ -145,7 +145,7 @@ th{color:var(--soft);font-weight:500;font-size:14px}
 <main>
 <div class="set" id="setbar">
 <label>그린 빠르기<select id="green"><option value="vf">매우 빠름</option><option value="f">빠름</option><option value="sf">약간 빠름</option><option value="n">보통</option></select></label>
-<label>거리 공식<select id="form"><option value="han">1.5배 공식</option><option value="lee">20% 공식</option></select></label>
+<label>거리 공식<select id="form"><option value="han">골프존 공식 (2025년)</option><option value="lee">20% 공식</option></select></label>
 <label id="easyL"><input type="checkbox" id="easy" checked>연습 코스를 쉬운 숫자로</label>
 <label class="ck"><input type="checkbox" id="flow" checked>격자 눈금을 좌우 경사 따라 흐르게</label>
 <label class="ck"><input type="checkbox" id="snd" checked>효과음</label></div>
@@ -191,14 +191,18 @@ th{color:var(--soft);font-weight:500;font-size:14px}
 <p class="warn">컵 수는 <b>실제 남은 거리</b>로 계산합니다. 오르막을 더한 거리로 나누면 방향이 틀어집니다.</p>
 <div class="cols"><section><h2>한 칸을 치면 거리만큼의 컵</h2>
 <p>러프 끝선보다 공 한 개쯤 안쪽, 가운데 줄 위에 공을 놓고 한 칸 옆 끝으로 치면 약 10도로 나갑니다. 3m면 3컵, 5m면 5컵, 10m면 10컵입니다. 칸 한가운데에 놓으면 5도, 컵 수도 절반입니다.</p>
-<p>화면 격자 한 칸 = 1m = 1클럽 = 6컵으로 봅니다. 캐디는 6컵부터 한 클럽, 12컵부터 두 클럽으로 부르니 컵으로 바꿔서 나누세요. 한 클럽 2컵은 8컵, 한 클럽 반은 9컵입니다.</p>
+<p>화면 격자 한 칸 = 1m = 1클럽 = 6컵으로 봅니다. 캐디는 6컵부터 클럽으로 부르니 컵으로 바꿔서 나누세요.</p>
+<table style="margin-bottom:16px"><thead><tr><th>캐디 말</th><th>컵</th></tr></thead><tbody>
+<tr><td>한 클럽</td><td>6컵</td></tr><tr><td>한 클럽 이상</td><td>7컵</td></tr><tr><td>한 클럽보다 더</td><td>8컵</td></tr><tr><td>한 클럽 반</td><td>9컵</td></tr><tr><td>한 클럽 반보다 더</td><td>10~11컵</td></tr><tr><td>두 클럽</td><td>12컵</td></tr><tr><td>두 클럽보다 더</td><td>13~14컵</td></tr><tr><td>두 클럽 반</td><td>15컵</td></tr></tbody></table>
+<p class="note">10~11컵은 10컵, 13~14컵은 13컵으로 코스를 냅니다. 정확한 컵 수는 풀이에 나옵니다.</p>
 <table id="tdeg"><caption class="note" style="text-align:left;padding-bottom:4px">공을 놓을 자리 (조준하는 끝에서 몇 칸)</caption></table></section>
 <section><h2>오르막은 더하고 내리막은 빼기</h2>
 <table><thead><tr><th>그린</th><th>오르막</th><th>내리막</th></tr></thead><tbody>
-<tr><td>매우 빠름, 빠름</td><td>높이 × 1.5 더하기</td><td>10m 미만은 그대로 빼기<br>10m 이상은 × 1.5 빼기</td></tr>
+<tr><td>매우 빠름</td><td>높이 × 1.5 더하기</td><td>0.30 미만은 그대로 빼기<br>0.30부터 × 1.3 빼기</td></tr>
+<tr><td>빠름</td><td>높이 × 1.2 더하기</td><td>0.50 미만은 그대로 빼기<br>0.50부터 × 1.2 빼기</td></tr>
 <tr><td>약간 빠름, 보통</td><td>그대로 더하기</td><td>그대로 빼기</td></tr>
 <tr><td>20% 공식</td><td>더한 뒤 20% 추가</td><td>뺀 뒤 10% 더 빼기</td></tr></tbody></table>
-<p class="note" style="margin-top:10px">높이는 0을 떼고 미터로 읽은 값입니다. 빨간 숫자가 오르막, 파란 숫자가 내리막입니다. 프로마다 보정값이 조금 다르니 하나를 골라 익히세요. 보통 그린은 골프존 공식 블로그(2015년)의 높이 × 10을 따랐습니다.</p>
+<p class="note" style="margin-top:10px">높이는 0을 떼고 미터로 읽은 값입니다. 빨간 숫자가 오르막, 파란 숫자가 내리막입니다. 2025년 골프존 공식 영상의 보정법이며, 내리막은 거리가 아니라 높이로 나눕니다. 보통 그린은 골프존 공식 블로그(2015년)의 높이 × 10을 따랐습니다.</p>
 <table id="tspd" style="margin-top:16px"></table></section></div>
 <section><h2>흰 눈금은 낮은 쪽으로 흐른다</h2><ul class="tips">
 <li><b>왼쪽으로 흐르면</b> 오른쪽이 높으니 오른쪽을 봅니다.</li>
@@ -207,7 +211,7 @@ th{color:var(--soft);font-weight:500;font-size:14px}
 <li><b>오르막과 내리막</b>은 흐름이 아니라 핀 옆의 높이 숫자로 확인합니다.</li></ul>
 <p class="note" style="margin-top:10px">칸마다 경사가 달라 흐르는 속도도 다릅니다. 홀 쪽 눈금이 더 빠르면 공도 홀 근처에서 많이 꺾입니다. 언덕은 알아보기 쉽게 높이를 최대 3배로 키워 그렸고, 홀까지의 높이 차와 전체 휨은 화면의 높이와 컵 수에 맞췄습니다. 흐르는 속도는 연습용으로 정한 값입니다.</p></section>
 <section><h2>공식이 맞는 이유</h2><ul class="tips">
-<li><b>높이에 10~15를 곱하는 이유.</b> 공이 1m 올라갈 때 드는 힘은 평지를 10~13m 더 굴리는 힘과 비슷합니다. 그린이 빠를수록 이 값이 커집니다. 오르막에 15를 곱하면 짧지 않게 치는 여유가 더해집니다.</li>
+<li><b>높이에 10~15를 곱하는 이유.</b> 공이 1m 올라갈 때 드는 힘은 평지를 10~13m 더 굴리는 힘과 비슷합니다. 그린이 빠를수록 이 값이 커집니다. 매우 빠름 오르막에 15를 곱하면 짧지 않게 치는 여유가 더해집니다.</li>
 <li><b>컵을 거리로 나누는 이유.</b> 경사가 같으면 휘는 양은 거리에 비례합니다. 그래서 나눈 값이 그대로 조준할 각도가 됩니다. 1m에 1컵이면 한 칸, 약 10도입니다.</li>
 <li><b>길게 치면 덜 휘는 이유.</b> 공은 느려질수록 많이 꺾입니다. 홀을 지나갈 세기로 치면 가장 많이 꺾이는 마지막 구간이 홀 뒤로 넘어갑니다.</li></ul>
 <table id="tkeep" style="margin-top:16px"></table>
@@ -220,7 +224,7 @@ th{color:var(--soft);font-weight:500;font-size:14px}
 <li><b>시작 전에 그린 빠르기를 확인하세요.</b> 연습장 그린도 같은 빠르기로 맞춰야 거리감이 이어집니다.</li>
 <li><b>딱 소리가 나게 때리지 않습니다.</b> 같은 크기로 쳐도 예상보다 멀리 갈 수 있습니다.</li></ul></section>
 <section><h2>참고한 영상과 한계</h2>
-<p><a href="https://youtu.be/sutlERhhZS8">홀컵 계산</a>, <a href="https://youtu.be/UACFuJgrQv4">오르막 20%, 내리막 10%</a>, <a href="https://youtu.be/V7uDnS-zmUY">한 칸과 10도</a>, <a href="https://youtu.be/6azIgyec30E">1.5배 거리 계산</a>, <a href="https://youtu.be/qWSrRWnQFuI">컵수 계산</a></p>
+<p><a href="https://youtu.be/sutlERhhZS8">홀컵 계산</a>, <a href="https://youtu.be/UACFuJgrQv4">오르막 20%, 내리막 10%</a>, <a href="https://youtu.be/V7uDnS-zmUY">한 칸과 10도</a>, <a href="https://youtu.be/6azIgyec30E">그린 빠르기</a>, <a href="https://youtu.be/v82xvdYkEuw">매우 빠름 거리 계산</a>, <a href="https://youtu.be/UwaDZzi_4fI">빠름 거리 계산</a>, <a href="https://youtu.be/DrQwX5fqBtA">약간 빠름 거리 계산</a>, <a href="https://youtu.be/MKwSidcvJzA">캐디가 부르는 컵</a>, <a href="https://youtu.be/qWSrRWnQFuI">컵수 계산</a></p>
 <p>영상의 설명을 정리한 비공식 연습 도구이며 골프존과 관련이 없습니다. 공의 굴림과 홀인 판정은 공식을 익히도록 단순하게 만든 것이라 실제 기계의 결과와 다를 수 있습니다. 치는 세기의 감각은 타석에서 따로 익혀야 합니다.</p></section>
 </article>
 </main>
@@ -228,16 +232,22 @@ th{color:var(--soft);font-weight:500;font-size:14px}
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const KEY='putt1',KN={dir:'공 위치',up:'오르막',down:'내리막',long:'10m 이상 내리막'};
+const KEY='putt1',KN={dir:'공 위치',up:'오르막',down:'내리막',long:'가파른 내리막'};
 let S={flow:true,snd:true,green:'vf',form:'han',easy:true,st:{dir:[],up:[],down:[],long:[]},best:{},conc:1.5,rec:{},g:null,f:null};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ---- 퍼팅 공식 ---- */
-const mult=(d,h)=>S.green==='sf'||S.green==='n'?1:h>0?1.5:d>=10?1.5:1;
-const need=(d,h)=>S.form==='lee'?(d+10*h)*(h>0?1.2:h<0?.9:1):d+10*h*mult(d,h);
-/* 평지 거리(m) = 0.18 × 그린 빠르기 × 볼스피드². 0.18에는 처음에 미끄러지는 손실이 들어 있다 */
-const GS={vf:3.1,f:2.8,sf:2.6,n:2.4},speed=(m,g=S.green)=>Math.sqrt(m/(.18*(GS[g]||3.1)));
+/* 골프존 공식 영상(2025년): 오르막은 빠름 1.2배, 매우 빠름 1.5배. 내리막은 거리가 아니라 높이로 나눠
+   STEEP부터만 빠름 1.2배, 매우 빠름 1.3배. 약간 빠름과 보통은 그대로 */
+const STEEP=()=>S.green==='f'?.5:.3,steep=h=>Math.round(-h*100)>=STEEP()*100;
+const mult=h=>S.green==='f'?(h>0||steep(h)?1.2:1):S.green==='vf'?(h>0?1.5:steep(h)?1.3:1):1;
+const need=(d,h)=>S.form==='lee'?(d+10*h)*(h>0?1.2:h<0?.9:1):d+10*h*mult(h);
+/* 평지 볼스피드(m/s). 공식 영상에서 굴려 확인한 [거리, 볼스피드]이고 사이 거리는 이어서 구한다.
+   표 밖은 거리의 제곱근에 비례. 보통은 공식 값이 없어 약간 빠름에서 빠르기 비율로 구한다 */
+const GS={vf:3.1,f:2.8,sf:2.6,n:2.3},BS={vf:[[5,3],[7,3.5],[10,4.2],[12,4.4],[15,4.9]],f:[[3,2.4],[5,3.1],[7,3.7],[10,4.4],[15,5.2],[16,5.4]],sf:[[3,2.5],[5,3.2],[7,3.9],[10,4.7],[15,5.6],[20,6.3]]};
+const speed=(m,g=S.green)=>{if(g==='n')return speed(m,'sf')*Math.sqrt(GS.sf/GS.n);const t=BS[g]||BS.vf,i=t.findIndex(p=>p[0]>=m);
+  if(i<1){const p=i?t[t.length-1]:t[0];return p[1]*Math.sqrt(m/p[0])}const[a,u]=t[i-1],[b,v]=t[i];return u+(v-u)*(m-a)/(b-a)};
 /* 홀을 o(m) 지나갈 세기로 칠 때 남는 휨의 비율. 마찰이 일정하고 경사가 고른 면에서 구한 식.
    0.25m까지는 거리 반올림으로 보고 줄이지 않으며, 1m부터 식 그대로다 */
 const keep=(n,over)=>{const o=clamp((over-.25)*4/3,0,Math.max(0,over));return o?1+o/n*Math.log(o/(n+o)):1};
@@ -253,24 +263,27 @@ const half=v=>Math.round(v*2)/2,f1=v=>(Math.round(v*10)/10).toFixed(1).replace(/
 function weak(){const k=Object.keys(KN).slice(1),w=k.map(x=>{const a=S.st[x];return 1+3*(a.length?a.filter(v=>!v).length/a.length:.3)});
   let r=Math.random()*w.reduce((a,b)=>a+b);for(let i=0;i<k.length;i++)if((r-=w[i])<0)return k[i];return k[0]}
 function make(kind,easy,cups){
-  let d=kind==='long'?R(10,15):kind==='down'?R(3,9.9):kind==='dir'?R(3,11):R(3,13);
-  d=easy?Math.round(kind==='down'?Math.min(d,9):d):Math.round(d*100)/100;
-  let h=kind==='dir'?0:d*R(.012,.036);
+  let d=kind==='long'?R(S.green==='f'?10:8,15):kind==='dir'?R(3,11):R(3,13);
+  d=easy?Math.round(d):Math.round(d*100)/100;
+  let h=kind==='dir'?0:kind==='long'?R(STEEP(),Math.max(STEEP(),d*.036)):d*R(.012,.036);if(kind==='down')h=Math.min(h,STEEP()-(easy?.05:.01));
   h=easy?Math.round(h*20)/20:Math.round(h*100)/100;if(kind!=='dir')h=Math.max(.05,h);
   if(kind==='down'||kind==='long')h=-h;
-  let c=0;if(cups){const e=[.25,.5,1,1.5],m=easy?half(d*e[Math.random()*e.length|0]):half(.5+(Math.min(15,d*1.4)-.5)*Math.random()**1.5);
-    c=clamp(m,.5,15)*(Math.random()<.5?-1:1)}
+  let c=0;if(cups){const e=[.25,.5,1,1.5].map(v=>clamp(half(d*v),.5,15)).filter(v=>v<6||CALL.includes(v));
+    c=easy?e[Math.random()*e.length|0]:half(.5+(Math.min(15,d*1.4)-.5)*Math.random()**1.5);
+    if(c>=6)c=CALL.reduce((a,b)=>Math.abs(b-c)<Math.abs(a-c)?b:a);c*=Math.random()<.5?-1:1}
   return land({d,h,c,kind,pin:R(0,6.28),r:R(.25,.62),sc:Math.random()*3|0})}
-/* 캐디 말투: 6컵부터 한 클럽, 12컵부터 두 클럽. 남는 컵은 뒤에 붙이고 3컵은 반 클럽 */
+/* 캐디 말투: 6컵부터는 컵 수를 말하지 않는다. 7 한 클럽 이상, 8 한 클럽보다 더, 9 한 클럽 반, 10~11 한 클럽 반보다 더.
+   10과 11, 13과 14는 같은 말이라 코스에는 10과 13만 낸다 */
+const CALL=[6,7,8,9,10,12,13,15];
 const cupN=a=>a===.5?'반컵':a%1?(a|0)+'컵 반':a+'컵';
-const clubT=a=>{if(a<6||a>=36)return cupN(a);const m=a%6;return['한','두','세','네','다섯'][(a/6|0)-1]+' 클럽'+(m===3?' 반':m?' '+cupN(m):'')};
+const clubT=a=>{if(a<6||a>=36)return cupN(a);const m=a%6;return['한','두','세','네','다섯'][(a/6|0)-1]+' 클럽'+(!m?'':m===3?' 반':m>3?' 반보다 더':a<=7?' 이상':'보다 더')};
 const cupT=c=>c?(c<0?'좌 ':'우 ')+clubT(Math.abs(c)):'똑바로';
 function steps(q){const a=Math.abs(q.c),side=q.c<0?'왼쪽':'오른쪽',k=a/q.d,o=[];
   o.push(a?`<li><b>방향: ${a>=6?clubT(a)+' = ':''}${f1(a)}컵 ÷ ${f1(q.d)}m = ${k.toFixed(2)}칸 (${f1(k*10)}도)</b>${Math.abs(k-1)<.04?'가운데 줄':Math.abs(k-.5)<.04?'칸 한가운데':k>1?`가운데 줄을 넘어 ${side} 끝에서 ${k.toFixed(2)}칸`:`${side} 끝에서 ${k.toFixed(2)}칸 떨어진 곳`}에 공을 놓고 ${side} 끝으로 칩니다.${k>2?' 매트 두 칸을 넘으니 방향키를 함께 쓰세요.':''}</li>`:'<li><b>방향: 똑바로</b></li>');
   const n=need(q.d,q.h),m=Math.abs(q.h)*10,u=q.h>0;let t;
   if(!q.h)t='평지라서 그대로 칩니다.';
   else if(S.form==='lee')t=`높이 ${f2(Math.abs(q.h))} → ${f1(m)}m. ${f1(q.d)} ${u?'+':'−'} ${f1(m)} = ${f1(q.d+10*q.h)}m, 여기서 ${u?'20% 더하기':'10% 빼기'}`;
-  else{const x=mult(q.d,q.h);t=`높이 ${f2(Math.abs(q.h))} → ${f1(m)}m${x>1?` × 1.5 = ${f1(m*x)}m`:', 배수 없이 그대로'}. ${f1(q.d)} ${u?'+':'−'} ${f1(m*x)}`}
+  else{const x=mult(q.h);t=`높이 ${f2(Math.abs(q.h))} → ${f1(m)}m${x>1?` × ${x} = ${f1(m*x)}m`:', 배수 없이 그대로'}. ${f1(q.d)} ${u?'+':'−'} ${f1(m*x)}`}
   o.push(n>=1?`<li><b>거리: ${f1(n)}m 치기</b>${t}</li>`:`<li><b>거리: 살짝 대기만 (1m)</b>내리막이 커서 공식으로는 ${f1(n).replace('-','−')}m가 나옵니다. 가장 약하게 칩니다.</li>`);return o.join('')}
 
 /* ---- 상태 ---- */
@@ -286,7 +299,7 @@ const cellsOf=c=>c.side?1-c.side*c.x:0;
 const fv=(p,i)=>{const e=$(p+i),v=parseFloat(e.value),n=clamp(Number.isFinite(v)?v:0,+e.min,+e.max);return n};
 const readQ=p=>land({d:Math.max(1,fv(p,'d')),h:fv(p,'h')*+$(p+'s').value,c:fv(p,'c'),kind:'free',pin:R(0,6.28),r:R(.25,.62),sc:Math.random()*3|0});
 function newP(){const k=drill;P.q=k==='free'?readQ('f'):k==='mix'?make(weak(),S.easy,true):make(k==='down'&&Math.random()<.35?'long':k,S.easy,k==='dir');
-  P.q.kind==='free'&&(P.q.kind=P.q.h>0?'up':P.q.h<0?(P.q.d>=10?'long':'down'):'dir');
+  P.q.kind==='free'&&(P.q.kind=P.q.h>0?'up':P.q.h<0?(steep(P.q.h)?'long':'down'):'dir');
   P.c=ctl(P.q);P.ph='aim';P.r=null;P.show=false;render()}
 /* 직접 설정에서 다음 코스: 새 값을 뽑아 입력칸까지 채운다 */
 function nextP(){if(drill==='free'){const q=make(weak(),S.easy,Math.random()<.9);$('fd').value=+q.d.toFixed(2);$('fh').value=Math.abs(q.h).toFixed(2);$('fs').value=q.h<0?-1:1;$('fc').value=q.c;S.f=['d','h','s','c'].map(j=>$('f'+j).value);save()}newP();document.querySelector('main').scrollTop=0}
@@ -474,7 +487,7 @@ function live(){const s=cur(),c=s.c,q=s.q,pr=s===P,k=cellsOf(c);
 function render(){const g=view==='game',s=cur(),playing=view==='practice'||g&&['aim','roll','done'].includes(G.ph),busy=g&&playing;document.body.className=busy?'busy':'';
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('guide').hidden=view!=='guide';$('calc').hidden=view!=='calc';$('chips').hidden=$('easyL').hidden=view!=='practice';document.querySelector('h1').hidden=view==='practice';document.querySelector('header').hidden=busy;
-  $('gear').textContent=view==='practice'?'설정':(S.form==='lee'?'20% 공식':{vf:'매우 빠름',f:'빠름',sf:'약간 빠름',n:'보통'}[S.green]+(mult(5,1)>1?' · 1.5배':' · 1배'));$('gear').setAttribute('aria-expanded',setOpen);if(view==='calc')calc();
+  $('gear').textContent=view==='practice'?'설정':(S.form==='lee'?'20% 공식':{vf:'매우 빠름',f:'빠름',sf:'약간 빠름',n:'보통'}[S.green]+` · ${mult(1)}배`);$('gear').setAttribute('aria-expanded',setOpen);if(view==='calc')calc();
  $('free').hidden=view!=='practice'||drill!=='free';
   $('menu').hidden=!(g&&G.ph==='menu');$('end').hidden=!(g&&G.ph==='end');$('play').hidden=!playing;$('setbar').hidden=!setOpen||busy;
   $('green').value=S.green;$('form').value=S.form;$('easy').checked=S.easy;$('flow').checked=S.flow;$('snd').checked=S.snd;
@@ -497,9 +510,9 @@ function result(s,g){const r=s.r,q=s.q,c=s.c,why=[];
   $('res').innerHTML=`<h2>${r.holed?(g?'홀인! −1':'홀인!'):g?(r.pass?'컨시드! 파 0':`스테이지 ${G.i+1}에서 끝났습니다`):inCd(r,S.conc)?'컨시드 거리':'다시 계산해 볼까요'}</h2>${g&&!r.pass?`<p><b>최종 스코어 ${sc(G.score)}${G.nr?', 최고 기록!':''}</b></p>`:''}<p>${r.auto?'시간이 끝나 그대로 쳤습니다. ':''}${r.holed?(r.over>.7?'길게 쳐서 덜 휜 만큼 맞아떨어졌습니다.':'계산이 맞았습니다.'):why.join(' ')+` 홀까지 ${g?f2(r.left):f1(r.left)}m 남았습니다.${g&&!r.pass?(G.cd?` 컨시드는 ${G.cd}m입니다.`:' 컨시드 없이 치는 게임입니다.'):''}`}</p><p>내 선택: ${c.side?`${c.side<0?'왼쪽':'오른쪽'} ${cellsOf(c).toFixed(2)}칸`:'똑바로'}, ${f1(c.hit)}m</p><ul class="sol">${steps(q)}</ul><div class="two">${g?r.pass?'<button id="quit">그만하기</button><button class="go" id="next">다음 스테이지</button>':'<button id="quit">기록 보기</button><button class="go" id="re2">다시 도전</button>':'<button id="again">다시 치기</button><button class="go" id="next">다음 코스</button>'}</div>`}
 function endG(){const L=G.log,t=S.rec[recK(G.lv,G.cd)],ok=L.filter(l=>l.pass).length,hi=L.filter(l=>l.holed).length,b=Object.keys(KN).filter(k=>S.st[k].length>2).map(k=>[k,S.st[k].filter(v=>v).length/S.st[k].length]).sort((a,b)=>a[1]-b[1])[0];
   $('end').innerHTML=`<h2>스코어 ${sc(G.score)}</h2><p style="margin:0">${ok?`${ok}스테이지를 통과했습니다. 홀인 ${hi}개, 파 ${ok-hi}개.`:'이번에는 통과한 스테이지가 없습니다.'}${G.nr?' 최고 기록입니다!':t?` 최고 기록은 ${sc(t.score)} (${t.st}스테이지)입니다.`:''}${b&&b[1]<.8?` 요즘 가장 약한 유형은 ‘${KN[b[0]]}’입니다.`:''}</p><div class="btns"><button class="go" id="re">다시 도전</button>${b&&b[1]<.8?`<button id="wk" data-k="${b[0]==='long'?'down':b[0]}">약한 유형 연습</button>`:''}<button id="tomenu">게임 설정</button></div>
-  <ol>${L.map((l,i)=>`<li><b class="num" style="font-size:24px">${i+1}</b><div>${f2(l.q.d)}m, ${l.q.h?(l.q.h>0?'오르막 ':'내리막 ')+f2(Math.abs(l.q.h)):'평지'}, ${cupT(l.q.c)}<small>공식 ${f1(Math.abs(l.q.c)/l.q.d*10)}도 ${f1(l.n)}m / 내 선택 ${l.side&&l.q.c&&l.side!==Math.sign(l.q.c)?'반대쪽 ':''}${f1(l.cells*10)}도 ${f1(l.hit)}m</small></div><b>${l.holed?'−1':l.pass?'파 0':'실패'}</b></li>`).join('')}</ol>`}
+  <ol>${L.map((l,i)=>`<li><b class="num" style="font-size:24px">${i+1}</b><div>${f2(l.q.d)}m, ${l.q.h?(l.q.h>0?'오르막 ':'내리막 ')+f2(Math.abs(l.q.h)):'평지'}, ${cupT(l.q.c)}${Math.abs(l.q.c)>=6?` (${f1(Math.abs(l.q.c))}컵)`:''}<small>공식 ${f1(Math.abs(l.q.c)/l.q.d*10)}도 ${f1(l.n)}m / 내 선택 ${l.side&&l.q.c&&l.side!==Math.sign(l.q.c)?'반대쪽 ':''}${f1(l.cells*10)}도 ${f1(l.hit)}m</small></div><b>${l.holed?'−1':l.pass?'파 0':'실패'}</b></li>`).join('')}</ol>`}
 function guide(){const row=(h,b)=>`<tr>${h?`<th>${b.join('</th><th>')}</th>`:`<td>${b.join('</td><td>')}</td>`}</tr>`,cap=t=>`<caption class="note" style="text-align:left;padding-bottom:4px">${t}</caption>`;
-  $('tspd').innerHTML=cap('평지 볼스피드 어림값 (m/s)')+`<thead>${row(1,['그린','5m','7m','10m','15m'])}</thead><tbody>${[['vf','매우 빠름'],['f','빠름'],['sf','약간 빠름'],['n','보통']].map(([g,t])=>row(0,[t,...[5,7,10,15].map(m=>speed(m,g).toFixed(1))])).join('')}</tbody>`;
+  $('tspd').innerHTML=cap('평지 볼스피드 (m/s). 골프존 공식 영상 기준이며 보통 그린과 매우 빠름 3m는 계산한 값')+`<thead>${row(1,['그린','3m','5m','7m','10m','15m'])}</thead><tbody>${[['vf','매우 빠름'],['f','빠름'],['sf','약간 빠름'],['n','보통']].map(([g,t])=>row(0,[t+' '+GS[g],...[3,5,7,10,15].map(m=>speed(m,g).toFixed(1))])).join('')}</tbody>`;
   $('tkeep').innerHTML=cap('1m 길게 칠 때 실제로 휘는 컵')+`<thead>${row(1,['거리','2컵','4컵','6컵','8컵'])}</thead><tbody>${[3,5,7,10].map(d=>row(0,[d+'m',...[2,4,6,8].map(c=>f1(c*keep(d,1)))])).join('')}</tbody>`;
   $('tdeg').innerHTML=$('tdeg').querySelector('caption').outerHTML+`<thead><tr><th>거리</th>${[1,2,3,4,6].map(c=>`<th>${c}컵</th>`).join('')}</tr></thead><tbody>${[3,5,7,10].map(d=>`<tr><td>${d}m</td>${[1,2,3,4,6].map(c=>`<td>${(c/d).toFixed(2)}</td>`).join('')}</tr>`).join('')}</tbody>`}
 
