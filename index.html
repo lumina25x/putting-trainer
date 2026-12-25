@@ -53,7 +53,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ball)}
 .busy .tag p:first-child{padding-top:2px}.busy .tag p:last-child{padding-bottom:2px}
 .busy .tag.l{margin-left:-9px}.busy .tag.l p{margin-left:0;transform:translateX(-100%)}
 .cad,.hn{position:absolute;background:#101412e0;border-radius:8px;pointer-events:none}
-.cad{right:7px;bottom:7px;padding:4px 12px 6px;text-align:right}.cad span{display:block;font-size:13px;line-height:1.3;color:var(--soft)}.cad b{font-size:26px;white-space:nowrap}
+.cad{right:7px;bottom:7px;padding:4px 12px 6px;text-align:right}.cad span{display:block;font-size:13px;line-height:1.3;color:var(--soft)}.cad b{font-size:26px;white-space:nowrap}.cad b.club{font-size:21px}.cad b.long{font-size:17px}
 .hn{left:7px;top:7px;padding:4px 12px 5px;font-size:14px;line-height:1.3}
 .hn span{display:block;color:var(--soft)}.hn b{font-size:28px;line-height:1.1;color:var(--ball);font-variant-numeric:tabular-nums}
 .hn i{position:absolute;left:100%;bottom:2px;margin-left:8px;font-style:normal;font-weight:700;font-size:22px;color:#fff;text-shadow:0 1px 4px #000;white-space:nowrap;animation:gain 1.6s ease-out both}
@@ -148,12 +148,12 @@ th{color:var(--soft);font-weight:500;font-size:14px}
 <label>거리 공식<select id="form"><option value="han">1.5배 공식</option><option value="lee">20% 공식</option></select></label>
 <label id="easyL"><input type="checkbox" id="easy" checked>연습 코스를 쉬운 숫자로</label>
 <label class="ck"><input type="checkbox" id="flow" checked>격자 눈금을 좌우 경사 따라 흐르게</label>
-<label class="ck"><input type="checkbox" id="snd" checked>홀인 소리</label></div>
+<label class="ck"><input type="checkbox" id="snd" checked>효과음</label></div>
 <div class="free" id="free">
 <label>거리 (m)<input type="number" id="fd" min="2" max="18" step="0.01" value="6" inputmode="decimal"></label>
 <label>높이 (최대 1)<input type="number" id="fh" min="0" max="1" step="0.01" value="0.2" inputmode="decimal"></label>
 <label>경사<select id="fs"><option value="1">오르막</option><option value="-1">내리막</option></select></label>
-<label>컵 (왼쪽 −)<input type="number" id="fc" min="-12" max="12" step="0.5" value="3"></label></div>
+<label>컵 (왼쪽 −)<input type="number" id="fc" min="-15" max="15" step="0.5" value="3"></label></div>
 
 <section class="menu" id="menu"><h2>게임모드</h2>
 <p>홀인하면 −1, 컨시드 안에 붙이면 파(0)입니다. 둘 중 하나를 해내면 다음 스테이지로 넘어가고, 둘 다 못 하면 끝납니다. 스코어를 최대한 낮춰 보세요.</p>
@@ -191,7 +191,7 @@ th{color:var(--soft);font-weight:500;font-size:14px}
 <p class="warn">컵 수는 <b>실제 남은 거리</b>로 계산합니다. 오르막을 더한 거리로 나누면 방향이 틀어집니다.</p>
 <div class="cols"><section><h2>한 칸을 치면 거리만큼의 컵</h2>
 <p>러프 끝선보다 공 한 개쯤 안쪽, 가운데 줄 위에 공을 놓고 한 칸 옆 끝으로 치면 약 10도로 나갑니다. 3m면 3컵, 5m면 5컵, 10m면 10컵입니다. 칸 한가운데에 놓으면 5도, 컵 수도 절반입니다.</p>
-<p>화면 격자 한 칸 = 1m = 1클럽 = 6컵으로 봅니다.</p>
+<p>화면 격자 한 칸 = 1m = 1클럽 = 6컵으로 봅니다. 캐디는 6컵부터 한 클럽, 12컵부터 두 클럽으로 부르니 컵으로 바꿔서 나누세요. 한 클럽 2컵은 8컵, 한 클럽 반은 9컵입니다.</p>
 <table id="tdeg"><caption class="note" style="text-align:left;padding-bottom:4px">공을 놓을 자리 (조준하는 끝에서 몇 칸)</caption></table></section>
 <section><h2>오르막은 더하고 내리막은 빼기</h2>
 <table><thead><tr><th>그린</th><th>오르막</th><th>내리막</th></tr></thead><tbody>
@@ -249,13 +249,15 @@ function make(kind,easy,cups){
   let h=kind==='dir'?0:d*R(.012,.036);
   h=easy?Math.round(h*20)/20:Math.round(h*100)/100;if(kind!=='dir')h=Math.max(.05,h);
   if(kind==='down'||kind==='long')h=-h;
-  let c=0;if(cups){const e=[.25,.5,1,1.5],m=easy?half(d*e[Math.random()*e.length|0]):half(.5+(Math.min(10,d*1.4)-.5)*Math.random()**1.5);
-    c=clamp(m,.5,10)*(Math.random()<.5?-1:1)}
+  let c=0;if(cups){const e=[.25,.5,1,1.5],m=easy?half(d*e[Math.random()*e.length|0]):half(.5+(Math.min(15,d*1.4)-.5)*Math.random()**1.5);
+    c=clamp(m,.5,15)*(Math.random()<.5?-1:1)}
   return land({d,h,c,kind,pin:R(0,6.28),r:R(.25,.62),sc:Math.random()*3|0})}
-const cupT=(c,club)=>{const a=Math.abs(c);if(!a)return'똑바로';const s=c<0?'좌 ':'우 ';
-  if(club&&a>=6&&a%3===0)return s+(a/6|0)+'클럽'+(a%6?' 반':'');return s+(a===.5?'반':a%1?(a|0)+'컵 반':a+'컵').replace(/^반$/,'반컵')};
+/* 캐디 말투: 6컵부터 한 클럽, 12컵부터 두 클럽. 남는 컵은 뒤에 붙이고 3컵은 반 클럽 */
+const cupN=a=>a===.5?'반컵':a%1?(a|0)+'컵 반':a+'컵';
+const clubT=a=>{if(a<6||a>=36)return cupN(a);const m=a%6;return['한','두','세','네','다섯'][(a/6|0)-1]+' 클럽'+(m===3?' 반':m?' '+cupN(m):'')};
+const cupT=c=>c?(c<0?'좌 ':'우 ')+clubT(Math.abs(c)):'똑바로';
 function steps(q){const a=Math.abs(q.c),side=q.c<0?'왼쪽':'오른쪽',k=a/q.d,o=[];
-  o.push(a?`<li><b>방향: ${f1(a)}컵 ÷ ${f1(q.d)}m = ${k.toFixed(2)}칸 (${f1(k*10)}도)</b>${Math.abs(k-1)<.04?'가운데 줄':Math.abs(k-.5)<.04?'칸 한가운데':k>1?`가운데 줄을 넘어 ${side} 끝에서 ${k.toFixed(2)}칸`:`${side} 끝에서 ${k.toFixed(2)}칸 떨어진 곳`}에 공을 놓고 ${side} 끝으로 칩니다.${k>2?' 매트 두 칸을 넘으니 방향키를 함께 쓰세요.':''}</li>`:'<li><b>방향: 똑바로</b></li>');
+  o.push(a?`<li><b>방향: ${a>=6?clubT(a)+' = ':''}${f1(a)}컵 ÷ ${f1(q.d)}m = ${k.toFixed(2)}칸 (${f1(k*10)}도)</b>${Math.abs(k-1)<.04?'가운데 줄':Math.abs(k-.5)<.04?'칸 한가운데':k>1?`가운데 줄을 넘어 ${side} 끝에서 ${k.toFixed(2)}칸`:`${side} 끝에서 ${k.toFixed(2)}칸 떨어진 곳`}에 공을 놓고 ${side} 끝으로 칩니다.${k>2?' 매트 두 칸을 넘으니 방향키를 함께 쓰세요.':''}</li>`:'<li><b>방향: 똑바로</b></li>');
   const n=need(q.d,q.h),m=Math.abs(q.h)*10,u=q.h>0;let t;
   if(!q.h)t='평지라서 그대로 칩니다.';
   else if(S.form==='lee')t=`높이 ${f2(Math.abs(q.h))} → ${f1(m)}m. ${f1(q.d)} ${u?'+':'−'} ${f1(m)} = ${f1(q.d+10*q.h)}m, 여기서 ${u?'20% 더하기':'10% 빼기'}`;
@@ -298,9 +300,10 @@ function shoot(auto){const s=cur();if(s.ph!=='aim')return;wake();const c=s.c,q=s
   save();render();roll(s,r,q,c)}
 /* 누르면 건너뛴다. 들어가는 공은 첫 번째에 컵 앞까지, 두 번째에 결과로 */
 let skip=0;const FX=1500;
-function roll(s,r,q,c){let t0x=0,hitDone=false;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,SW=420,t0=performance.now(),far=r.holed?1+Math.max(0,r.over)/r.n:r.end;
+function roll(s,r,q,c){let t0x=0,hitDone=false,struck=false;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,SW=420,t0=performance.now(),far=r.holed?1+Math.max(0,r.over)/r.n:r.end;
   const T=clamp(2*q.d*far/speed(c.hit)*650,900,5200),n=r.n,tab=[0],NS=200,tHit=(()=>{let t=0;for(let i=0;i<NS;i++){const s=(i+.5)/NS*far,g=s<1?s-prof(q,s):0;t+=1/Math.sqrt(Math.max(.012*n,n*(far-s)+(n-q.d)*g*Math.min(1,(far-s)/.25)));tab.push(t)}for(let i=0;i<=NS;i++)tab[i]*=T/t;return r.holed?tab[Math.min(NS,Math.ceil(NS/far))]:T})(),posAt=t=>{let a=0,b=NS;while(b-a>1){const c=a+b>>1;tab[c]<=t?a=c:b=c}return(a+clamp((t-tab[a])/(tab[b]-tab[a]),0,1))/NS*far},DROP=r.holed?420:250,HOLD=r.holed?FX-350:0,HIT=tHit+DROP*.45;skip=0;cv.style.transform='';cancelAnimationFrame(raf);
   const step=now=>{let t=now-t0-SW+t0x;if(cur()!==s||s.ph!=='roll'){cv.style.transform='';return}
+    if(!struck&&t>=0){struck=true;hitSound(c.hit)}
     if(skip===1&&r.holed&&t<tHit){t0x+=tHit-t;t=tHit;skip=0}
     if(skip||t>=tHit+DROP+HOLD+350){s.ph='done';cv.style.transform='';render();return}
     const b=r.holed&&t>=HIT?t-HIT:null;if(b!=null&&!hitDone){hitDone=true;cupSound();if(navigator.vibrate)try{navigator.vibrate([60,40,30,40,90])}catch(e){}}
@@ -426,8 +429,14 @@ function boom(h,b,W,H,calm){const x=h[0],y=h[1],R=Math.min(W,H),e=v=>1-(1-clamp(
   cx.globalAlpha=clamp(b/90,0,1)*clamp((1500-b)/250,0,1);cx.translate(W/2,H*.36);cx.scale(z,z);if(!calm)cx.rotate(-.05);cx.font=`${fs}px "Do Hyeon","Noto Sans KR",sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';cx.lineWidth=fs*.2;cx.strokeStyle='#12301f';cx.strokeText('홀인!',0,0);cx.fillStyle='#ffe34d';cx.fillText('홀인!',0,0);cx.restore()}
 /* 소리: 컵에 떨어지는 통 소리 뒤에 짧은 화음. 파일 없이 그 자리에서 만든다 */
 let ac=null;const wake=()=>{if(!S.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}};
-function cupSound(){if(!S.snd||!ac||ac.state!=='running')return;const t0=ac.currentTime,n=(f,t,len,vol,type,to)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t0+t);if(to)o.frequency.exponentialRampToValueAtTime(to,t0+t+len);g.gain.setValueAtTime(.0001,t0+t);g.gain.exponentialRampToValueAtTime(vol,t0+t+.006);g.gain.exponentialRampToValueAtTime(.0001,t0+t+len);o.connect(g).connect(ac.destination);o.start(t0+t);o.stop(t0+t+len+.02)};
-  n(330,0,.16,.5,'sine',120);n(900,0,.05,.18,'triangle',400);n(260,.1,.1,.3,'sine',130);n(230,.18,.08,.18,'sine',130);[523,659,784,1047].forEach((f,i)=>n(f,.24+i*.075,.5,.13,'triangle'))}
+function tone(f,t,len,vol,type,to){const t0=ac.currentTime+t,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(to)o.frequency.exponentialRampToValueAtTime(to,t0+len);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+Math.min(.006,len/8));g.gain.exponentialRampToValueAtTime(.0001,t0+len);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+len+.02)}
+const canPlay=()=>S.snd&&ac&&ac.state==='running';
+/* 퍼터에 맞는 딱 소리: 짧은 잡음에 금속 울림을 얹는다. 세게 칠수록 조금 크다 */
+function hitSound(m){if(!canPlay())return;const v=clamp(.5+m/30,.55,1),N=ac.sampleRate*.03|0,b=ac.createBuffer(1,N,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<N;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/N*9);
+  const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=b;f.type='bandpass';f.frequency.value=2600;f.Q.value=.8;g.gain.value=.9*v;n.connect(f).connect(g).connect(ac.destination);n.start();
+  tone(1750,0,.07,.32*v,'sine',1500);tone(3400,0,.035,.12*v,'sine');tone(420,0,.05,.35*v,'triangle',210)}
+function cupSound(){if(!canPlay())return;
+  tone(330,0,.16,.5,'sine',120);tone(900,0,.05,.18,'triangle',400);tone(260,.1,.1,.3,'sine',130);tone(230,.18,.08,.18,'sine',130);[523,659,784,1047].forEach((f,i)=>tone(f,.24+i*.075,.5,.13,'triangle'))}
 /* 미니맵: 높은 곳 빨강, 낮은 곳 파랑 */
 const HEAT=[[38,70,190],[40,160,200],[70,185,75],[235,225,60],[245,150,40],[215,45,35]],hc=document.createElement('canvas');hc.width=hc.height=48;
 function map(q){const m=$('map').getContext('2d'),px=76+Math.cos(q.pin)*q.r*62,py=76+Math.sin(q.pin)*q.r*62,l=clamp(q.d*5,24,70),a=Math.atan2(76-py,76-px)+.5,bx=px+Math.cos(a)*l,yb=py+Math.sin(a)*l;
@@ -466,7 +475,7 @@ function render(){const g=view==='game',s=cur(),playing=view==='practice'||g&&['
   if(g&&G.ph==='end')endG();
   if(!playing)return;
   const q=s.q,done=s.ph==='done';if(g)$('hl').innerHTML=`<span>스테이지 ${G.i+1}</span><b>${sc(G.score-(s.ph==='roll'?s.r.pt:0))}</b>${done&&s.r.pass?`<i>${s.r.holed?'홀인 −1':'파 0'}</i>`:''}`;$('hl').hidden=!g;$('rd').hidden=s.ph!=='roll';$('cad').hidden=s.ph==='roll';$('hd').textContent=(S.easy&&!g&&q.d%1===0?q.d:f2(q.d))+'m';
-  $('hh').textContent=q.h?(q.h>0?'▲ ':'▼ ')+f2(Math.abs(q.h)):'평지';$('hh').className=q.h>0?'up':q.h<0?'down':'';$('hc').textContent=cupT(q.c,g);
+  $('hh').textContent=q.h?(q.h>0?'▲ ':'▼ ')+f2(Math.abs(q.h)):'평지';$('hh').className=q.h>0?'up':q.h<0?'down':'';$('hc').textContent=cupT(q.c);$('hc').className='num'+(Math.abs(q.c)<6?'':q.c%3?' long':' club');
   $('bar').hidden=!g||!lim();$('say').textContent='';$('say').hidden=true;
   const lockD=!g&&['up','down'].includes(drill),lockP=!g&&drill==='dir';
   $('aim').hidden=$('live').hidden=lockD;$('powbox').hidden=lockP;$('inp').hidden=done;$('res').hidden=!done;$('hint').hidden=g;$('stop').hidden=!g;$('stop').disabled=s.ph!=='aim';
@@ -490,7 +499,7 @@ function calc(){const k=S.k,d=cm(k.d),h=cm(k.h)*k.u;let c=k.c,plus=0,tip='';
   if(k.p&&d){if(d<=3.5){tip=`${f1(c)}컵의 절반만 보고 1m 길게`;c/=2;plus=1}else if(d<=7.5){tip=c>1?'1컵 덜 보고 1m 길게':'1m 길게';c=c>1?c-1:c;plus=1}else tip='7m가 넘어 정석대로 계산'}
   const n=d?need(d,h)+plus:0,cells=d?c/d:0,x=k.s*(1-cells),t=[];
   $('kn').textContent=d?(n>=.5?f1(n)+'m':'살짝'):'–';$('ksl').textContent=c&&d?`${k.s<0?'왼쪽':'오른쪽'} 끝에서`:'공 위치';$('ks').textContent=!d?'–':c?cells.toFixed(cells<.1?2:1).replace(/\.0$/,'')+'칸':'똑바로';
-  if(!d)t.push('남은 거리를 입력하세요.');else{if(tip)t.push(tip);if(S.green==='vf'&&n>=.5)t.push(`볼스피드 약 ${speed(n).toFixed(1)}`);if(c)t.push(`${f1(cells*10)}도`,`방향키만 쓰면 ${Math.round(cells*20)}번`);if(cells>2)t.push('매트 범위를 넘으니 방향키를 쓰세요')}
+  if(!d)t.push('남은 거리를 입력하세요.');else{if(tip)t.push(tip);if(S.green==='vf'&&n>=.5)t.push(`볼스피드 약 ${speed(n).toFixed(1)}`);if(k.c>=6)t.push(`${clubT(k.c)} = ${f1(k.c)}컵`);if(c)t.push(`${f1(cells*10)}도`,`방향키만 쓰면 ${Math.round(cells*20)}번`);if(cells>2)t.push('매트 범위를 넘으니 방향키를 쓰세요')}
   $('kt').textContent=t.join(' · ');$('kmat').innerHTML=matSvg({x:c?clamp(x,-1.35,1.35):0,side:c?k.s:0},0,false,c&&d?`공을 여기 놓고 ${k.s<0?'왼쪽':'오른쪽'} 끝으로`:'가운데 줄에서 똑바로');
   $('kp').setAttribute('aria-pressed',k.p);$('kd').lastChild.textContent=d.toFixed(2)+'m';$('kh').lastChild.textContent=cm(k.h).toFixed(2);$('kd').className=kf==='d'?'on':'';$('kh').className=kf==='h'?'on':'';
   $('ku').lastChild.textContent=k.u>0?'▲오르막':'▼내리막';$('ku').lastChild.className='num '+(k.u>0?'up':'down');$('kc').textContent=k.c?(k.c%1?(k.c>1?(k.c|0)+'컵 반':'반컵'):k.c+'컵'):'0컵';
@@ -529,7 +538,7 @@ $('lv').onclick=e=>{const b=e.target.closest('button');if(b)startG(b.dataset.l)}
 $('end').onclick=e=>{const i=e.target.id;if(i==='re')startG(G.lv);if(i==='tomenu'){G.ph='menu';render()}if(i==='wk'){drill=e.target.dataset.k;newP();location.hash='practice'}};
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b){drill=b.dataset.k;newP()}};
 $('green').onchange=e=>{S.green=e.target.value;save();P.ph!=='aim'?newP():render()};$('form').onchange=e=>{S.form=e.target.value;save();P.ph!=='aim'?newP():render()};
-$('snd').onchange=e=>{S.snd=e.target.checked;save();if(S.snd){wake();setTimeout(cupSound,120)}};
+$('snd').onchange=e=>{S.snd=e.target.checked;save();if(S.snd){wake();setTimeout(()=>hitSound(8),120);setTimeout(cupSound,600)}};
 $('flow').onchange=e=>{S.flow=e.target.checked;save();render()};
 $('easy').onchange=e=>{S.easy=e.target.checked;save();newP()};
 const FI=['d','h','s','c'];for(const p of['f']){if(S[p])FI.forEach((i,n)=>$(p+i).value=S[p][n]);FI.forEach(i=>$(p+i).addEventListener('input',()=>{const e=$(p+'h');if(+e.value>1)e.value=1;if(+e.value<0)e.value=0;S[p]=FI.map(j=>$(p+j).value);save();newP()}))}
