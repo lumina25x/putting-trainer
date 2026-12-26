@@ -243,8 +243,7 @@ th{color:var(--soft);font-weight:500;font-size:14px}
 <li><b>3m 안쪽은 절반.</b> 세게 칠 때는 컵 수의 절반만 보고 1m 더 칩니다.</li>
 <li><b>너무 세면 튕깁니다.</b> <span id="tmax"></span></li>
 <li><b>1클럽 반이 넘으면</b> 홀 옆에 붙이는 것이 목표입니다.</li>
-<li><b>흰 눈금은 낮은 쪽으로 흐릅니다.</b> 반대쪽을 보고 칩니다.</li>
-<li><b>방향키</b>는 한 번에 0.5도, 한 칸은 10도입니다.</li></ul></section>
+<li><b>흰 눈금은 낮은 쪽으로 흐릅니다.</b> 반대쪽을 보고 칩니다.</li></ul></section>
 <section><h2>캐디 말과 컵 수</h2>
 <table><tbody>
 <tr><td>한 클럽</td><td>6컵</td><td>한 클럽 반보다 더</td><td>10~11컵</td></tr><tr><td>한 클럽 이상</td><td>7컵</td><td>두 클럽</td><td>12컵</td></tr><tr><td>한 클럽보다 더</td><td>8컵</td><td>두 클럽보다 더</td><td>13~14컵</td></tr><tr><td>한 클럽 반</td><td>9컵</td><td>두 클럽 반</td><td>15컵</td></tr></tbody></table></section>
@@ -311,7 +310,7 @@ const cupN=a=>a===.5?'반컵':a%1?(a|0)+'컵 반':a+'컵';
 const clubT=a=>{if(a<6||a>=36)return cupN(a);const m=a%6;return['한','두','세','네','다섯'][(a/6|0)-1]+' 클럽'+(!m?'':m===3?' 반':m>3?' 반보다 더':a<=7?' 이상':'보다 더')};
 const cupT=c=>c?(c<0?'좌 ':'우 ')+clubT(Math.abs(c)):'똑바로';
 function steps(q){const a=Math.abs(q.c),side=q.c<0?'왼쪽':'오른쪽',k=a/q.d,o=[];
-  o.push(a?`<li><b>방향: ${a>=6?clubT(a)+' = ':''}${f1(a)}컵 ÷ ${f1(q.d)}m = ${k.toFixed(2)}칸</b>${side} 끝에서 ${k.toFixed(2)}칸 떼고 ${side} 끝으로${k>2?'. 매트를 넘으니 방향키도 쓰세요':''}</li>`:'<li><b>방향: 똑바로</b></li>');
+  o.push(a?`<li><b>방향: ${a>=6?clubT(a)+' = ':''}${f1(a)}컵 ÷ ${f1(q.d)}m = ${k.toFixed(2)}칸</b>${side} 끝에서 ${k.toFixed(2)}칸 떼고 ${side} 끝으로${k>2?'. 매트 범위를 넘습니다':''}</li>`:'<li><b>방향: 똑바로</b></li>');
   const n=need(q.d,q.h),m=Math.abs(q.h)*10,u=q.h>0;let t;
   if(!q.h)t='평지라 그대로';
   else if(S.form==='lee')t=`${f1(q.d)} ${u?'+':'−'} ${f1(m)}, ${u?'20% 더하기':'10% 빼기'}`;
@@ -572,7 +571,7 @@ function calc(){const k=S.k,d=cm(k.d),h=cm(k.h)*k.u;let c=k.c,plus=0,tip='';
   if(k.p&&d){if(d<=3.5){tip=`${f1(c)}컵의 절반만 보고 1m 길게`;c/=2;plus=1}else if(d<=7.5){tip=c>1?'1컵 덜 보고 1m 길게':'1m 길게';c=c>1?c-1:c;plus=1}else tip='7m가 넘어 정석대로 계산'}
   const n=d?need(d,h)+plus:0,cells=d?c/d:0,x=k.s*(1-cells),t=[];
   $('kg').textContent=`칠 거리 (${{vf:'매우 빠름',f:'빠름',sf:'약간 빠름',n:'보통'}[S.green]})`;$('kn').textContent=d?(n>=.5?f1(n)+'m':'살짝'):'–';$('ksl').textContent=c&&d?`${k.s<0?'왼쪽':'오른쪽'} 끝에서`:'공 위치';$('ks').textContent=!d?'–':c?cells.toFixed(cells<.1?2:1).replace(/\.0$/,'')+'칸':'똑바로';
-  if(!d)t.push('남은 거리를 입력하세요.');else{if(tip)t.push(tip);if(n>=.5)t.push(`볼스피드 약 ${speed(n).toFixed(1)}`);if(k.c>=6)t.push(`${clubT(k.c)} = ${f1(k.c)}컵`);if(c)t.push(`${f1(cells*10)}도`,`방향키만 쓰면 ${Math.round(cells*20)}번`);if(cells>2)t.push('매트 범위를 넘으니 방향키를 쓰세요')}
+  if(!d)t.push('남은 거리를 입력하세요.');else{if(tip)t.push(tip);if(n>=.5)t.push(`볼스피드 약 ${speed(n).toFixed(1)}`);if(k.c>=6)t.push(`${clubT(k.c)} = ${f1(k.c)}컵`);if(c)t.push(`${f1(cells*10)}도`);if(cells>2)t.push('매트 범위를 넘습니다')}
   $('kt').textContent=t.join(' · ');$('kmat').innerHTML=matSvg({x:c?clamp(x,-1.35,1.35):0,side:c?k.s:0},0,false,c&&d?`공을 여기 놓고 ${k.s<0?'왼쪽':'오른쪽'} 끝으로`:'가운데 줄에서 똑바로');
   $('kp').setAttribute('aria-pressed',k.p);$('kd').lastChild.textContent=d.toFixed(2)+'m';$('kh').lastChild.textContent=cm(k.h).toFixed(2);$('kd').className=kf==='d'?'on':'';$('kh').className=kf==='h'?'on':'';
   $('ku').lastChild.textContent=k.u>0?'▲오르막':'▼내리막';$('ku').lastChild.className='num '+(k.u>0?'up':'down');$('kc').textContent=k.c?(k.c%1?(k.c>1?(k.c|0)+'컵 반':'반컵'):k.c+'컵'):'0컵';
