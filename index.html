@@ -47,13 +47,10 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ball)}
 #cv{position:absolute;inset:0;width:100%;height:100%;border-radius:9px;background:var(--turf)}
 #map{position:absolute;right:7px;top:7px;width:60px;height:60px;border-radius:8px;background:#101412b8}
 .tag{position:absolute;left:0;top:0;pointer-events:none}
-.tag p{margin:0 0 0 14px;background:#101412e0;padding:1px 9px;font-size:14px;line-height:1.35;white-space:nowrap;display:flex;justify-content:space-between;gap:10px;min-width:104px}
-.tag p:first-child{border-radius:6px 6px 0 0;padding-top:4px}.tag p:last-child{border-radius:0 0 6px 6px;padding-bottom:4px}
-.tag{margin-top:-24px}.tag b{font-size:16px;color:var(--ball);font-variant-numeric:tabular-nums}.tag #hh.up{color:#ff6a55}.tag #hh.down{color:#6cc3ff}
-.tag.l p{margin-left:-122px}
-.busy .tag{margin-top:-16px}.busy .tag p{margin-left:9px;padding:0 6px;font-size:11px;line-height:1.4;gap:6px;min-width:0;background:#101412b8}.busy .tag b{font-size:12.5px}
-.busy .tag p:first-child{padding-top:2px}.busy .tag p:last-child{padding-bottom:2px}
-.busy .tag.l{margin-left:-9px}.busy .tag.l p{margin-left:0;transform:translateX(-100%)}
+.tag p{margin:0 0 0 9px;background:#101412b8;padding:0 6px;font-size:11px;line-height:1.4;white-space:nowrap;display:flex;justify-content:space-between;gap:6px}
+.tag p:first-child{border-radius:6px 6px 0 0;padding-top:2px}.tag p:last-child{border-radius:0 0 6px 6px;padding-bottom:2px}
+.tag{margin-top:-16px}.tag b{font-size:12.5px;color:var(--ball);font-variant-numeric:tabular-nums}.tag #hh.up{color:#ff6a55}.tag #hh.down{color:#6cc3ff}
+.tag.l{margin-left:-9px}.tag.l p{margin-left:0;transform:translateX(-100%)}
 .cad,.hn{position:absolute;background:#101412e0;border-radius:8px;pointer-events:none}
 .cad{right:6px;bottom:6px;padding:2px 8px 4px;text-align:right}.cad span{display:block;font-size:11px;line-height:1.25;color:var(--soft)}.cad b{display:block;font-size:19px;white-space:nowrap}.cad b.club{font-size:17px}.cad b.long{font-size:15px}
 .hn{left:6px;top:6px;padding:2px 8px 3px;font-size:11px;line-height:1.25}
@@ -132,8 +129,8 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ball)}
 .kf .on{border-color:var(--ball);background:var(--deep)}
 .kf #ku{padding-inline:9px}.kf #ku .num{font-size:20px;white-space:nowrap;margin-top:4px}
 .busy main{padding-top:8px}
-.kc{display:grid;grid-template-columns:1.1fr .8fr 1.3fr .8fr .8fr 1.1fr;gap:6px;align-items:center;text-align:center}
-.kc button{padding:4px 2px;font-size:15px}
+.kc{display:grid;grid-template-columns:1.1fr .8fr 1.3fr .8fr .8fr 1.1fr;gap:6px;align-items:center;text-align:center;background:#1d4a75;border-radius:14px;padding:7px;margin-block:3px}
+.kc button{padding:4px 2px;font-size:15px;background:#33699c}.kc span{display:block;font-size:12px;line-height:1.2;color:#cfe3f7}
 .kc .num{font-size:23px;white-space:nowrap}
 .pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .pad button{font-size:22px;padding:0;min-height:46px}
@@ -199,7 +196,7 @@ th{color:var(--soft);font-weight:500;font-size:14px}
 <svg id="kmat" class="mat" viewBox="0 0 360 140" role="img" aria-label="공 놓을 자리"></svg>
 <button id="kp" aria-pressed="false">길게 쳐서 넣기 (1&amp;1)</button>
 <div class="kf"><button id="kd" data-f="d"><span>남은 거리</span><b class="num"></b></button><button id="kh" data-f="h"><span>높이</span><b class="num"></b></button><button id="ku"><span>경사</span><b class="num"></b></button></div>
-<div class="kc" role="group" aria-label="캐디 컵 수"><button data-c="L">왼쪽</button><button data-c="-1" aria-label="1컵 줄이기">−1</button><b class="num" id="kc"></b><button data-c="1" aria-label="1컵 늘리기">+1</button><button data-c="0.5" aria-label="반 컵 늘리기">+반</button><button data-c="R">오른쪽</button></div>
+<div class="kc" role="group" aria-label="캐디 컵 수"><button data-c="L">왼쪽</button><button data-c="-1" aria-label="1컵 줄이기">−1</button><div><span>컵 수</span><b class="num" id="kc"></b></div><button data-c="1" aria-label="1컵 늘리기">+1</button><button data-c="0.5" aria-label="반 컵 늘리기">+반</button><button data-c="R">오른쪽</button></div>
 <div class="pad" id="pad"></div></section>
 
 <article id="guide">
