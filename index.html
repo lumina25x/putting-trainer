@@ -55,6 +55,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ball)}
 .cad{right:6px;bottom:6px;padding:2px 8px 4px;text-align:right}.cad span{display:block;font-size:11px;line-height:1.25;color:var(--soft)}.cad b{display:block;font-size:19px;white-space:nowrap}.cad b.club{font-size:17px}.cad b.long{font-size:15px}
 .hn{left:6px;top:6px;padding:2px 8px 3px;font-size:11px;line-height:1.25}
 .hn span{display:block;color:var(--soft)}.hn b{display:block;font-size:19px;line-height:1.1;color:var(--ball);font-variant-numeric:tabular-nums}
+.hn .lf{display:flex;gap:4px;padding:3px 0 2px}.hn u{width:9px;height:9px;border-radius:50%;background:#fff}.hn u.x{background:none;box-shadow:inset 0 0 0 1.5px #ffffff70}.hn em{display:block;font-style:normal;font-weight:700;color:var(--ball)}
 .hn i{position:absolute;left:100%;bottom:0;margin-left:8px;font-style:normal;font-weight:700;font-size:20px;color:#fff;text-shadow:0 1px 4px #000;white-space:nowrap;animation:gain 1.6s ease-out both}
 @keyframes gain{0%{opacity:0;transform:translateY(12px) scale(.8)}20%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
 @media(prefers-reduced-motion:reduce){.hn i{animation:none}}
@@ -110,7 +111,8 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ball)}
 .sk b{font-weight:500}.sk small{display:block;font-size:14px;color:var(--soft)}.sk .num{font-size:28px;text-align:right}
 .sk .mt{grid-column:1/-1;height:8px;border-radius:4px;background:#ffffff26;overflow:hidden}.sk .mt i{display:block;height:100%;background:var(--ball);border-radius:4px}
 .sk button{grid-column:1/-1;background:var(--deep);margin-top:5px}
-.bst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bst div{background:var(--panel);border-radius:12px;padding:10px 6px;text-align:center}.bst .num{display:block;font-size:28px}.bst span{display:block;font-size:14px;color:var(--soft)}
+.bst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bst button{background:var(--panel);border-radius:12px;padding:10px 6px;text-align:center}.bst .num{display:block;font-size:28px}.bst span{display:block;font-size:14px;color:var(--soft)}.bst [aria-pressed=true] span{color:inherit}
+.top{list-style:none;margin:8px 0 0;padding:2px 12px;background:var(--panel);border-radius:12px}.top li{display:grid;grid-template-columns:2.6em 3em 1fr auto;gap:8px;align-items:baseline;padding:7px 0;font-size:15px;color:var(--soft)}.top li+li{border-top:1px solid var(--line)}.top b{font-size:21px;color:var(--ink)}.top .me,.top .me b{color:var(--ball)}
 .end{padding:12px 0 24px;display:grid;gap:14px}
 .end ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .end li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;background:var(--panel);border-radius:10px;padding:9px 12px;align-items:center}
@@ -171,7 +173,7 @@ th{color:var(--soft);font-weight:500;font-size:14px}
 <label>컵 (왼쪽 −)<input type="number" id="fc" min="-15" max="15" step="0.5" value="3"></label></div>
 
 <section class="menu" id="menu"><h2>게임모드</h2>
-<p>홀인하면 −1, 못 넣으면 끝납니다.</p>
+<p>홀인하면 −1, 어려운 퍼팅은 −2입니다.<br>스테이지가 오를수록 어려워집니다.<br>세 번 놓치면 끝나고, 대회모드는 한 번입니다.</p>
 <div><h3>제한 시간을 고르면 시작합니다</h3><div class="lv" id="lv"></div></div>
 <p class="note" id="how">공을 아래로 당겼다 놓으면 당긴 만큼 칩니다.</p></section>
 
@@ -255,7 +257,7 @@ th{color:var(--soft);font-weight:500;font-size:14px}
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const KEY='putt1',KN={dir:'공 위치',up:'오르막',down:'내리막',long:'가파른 내리막'};
-let S={flow:true,snd:true,pull:true,green:'vf',form:'han',st:{dir:[],up:[],down:[],long:[]},best:{},rec:{},g:null,f:null};
+let S={flow:true,snd:true,pull:true,green:'vf',form:'han',st:{dir:[],up:[],down:[],long:[]},best:{},rec:{},top:{},g:null,f:null};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));if(S.form==='lee')S.form='p20'}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
@@ -291,13 +293,14 @@ function sim(q,side,cells,hit){
 const half=v=>Math.round(v*2)/2,f1=v=>(Math.round(v*10)/10).toFixed(1).replace(/\.0$/,''),f2=v=>v.toFixed(2);
 function weak(){const k=Object.keys(KN).slice(1),w=k.map(x=>{const a=last20(x);return 1+3*(a.length?1-rate(a):.3)});
   let r=Math.random()*w.reduce((a,b)=>a+b);for(let i=0;i<k.length;i++)if((r-=w[i])<0)return k[i];return k[0]}
-function make(kind,cups){
-  let d=kind==='long'?R(S.green==='f'?10:8,15):kind==='dir'?R(3,11):R(3,13);
+/* o: 게임모드 난이도 [최소 거리, 최대 거리, 최소 컵, 최대 컵] */
+function make(kind,cups,o){
+  const far=S.green==='f'?10:8;let d=o?R(kind==='long'?Math.max(far,o[0]):o[0],kind==='long'?Math.max(far+2,o[1]):o[1]):kind==='long'?R(far,15):kind==='dir'?R(3,11):R(3,13);
   d=Math.round(d*100)/100;
   let h=kind==='dir'?0:kind==='long'?R(STEEP(),Math.max(STEEP(),d*.036)):d*R(.012,.036);if(kind==='down')h=Math.min(h,STEEP()-.01);
   h=Math.round(h*100)/100;if(kind!=='dir')h=Math.max(.05,h);
   if(kind==='down'||kind==='long')h=-h;
-  let c=0;if(cups){c=half(.5+(Math.min(15,d*1.4)-.5)*Math.random()**1.5);
+  let c=0;if(cups){const lo=o?o[2]:.5;c=half(lo+(Math.min(o?o[3]:15,d*1.4)-lo)*Math.random()**1.5);
     if(c>=6)c=CALL.reduce((a,b)=>Math.abs(b-c)<Math.abs(a-c)?b:a);c*=Math.random()<.5?-1:1}
   return land({d,h,c,kind,pin:R(0,6.28),r:R(.25,.62),sc:Math.random()*3|0})}
 /* 캐디 말투: 6컵부터는 컵 수를 말하지 않는다. 7 한 클럽 이상, 8 한 클럽보다 더, 9 한 클럽 반, 10~11 한 클럽 반보다 더.
@@ -320,12 +323,12 @@ function one(q){const a=Math.abs(q.c),half3=q.d<=3.5;if(q.d>7.5||(half3?a<=0:a<=
 
 /* ---- 상태 ---- */
 const DR=[['dir','공 위치'],['up','오르막'],['down','내리막'],['mix','종합'],['free','직접 설정']];
-/* 제한 시간(초), 0이면 제한 없음 */
-const LV=[['free',0,'제한 없음','편하게'],['m1',60,'1분','기본'],['cup',40,'40초','대회모드']];
+/* 제한 시간(초, 0이면 없음), 이름, 설명, 기회(이만큼 놓치면 끝) */
+const LV=[['free',0,'제한 없음','기회 3번',3],['m1',60,'1분','기회 3번',3],['cup',40,'40초','대회모드',1]];
 const NAG={.6:'천천히 봐도 돼요.',.35:'음… 아직이에요?',.15:'뒤에 기다려요, 얼른요!'};
 let view='practice',setOpen=false,drill='dir',raf=0;
 const ctl=q=>({side:0,x:0,hit:half(q.d)});
-const P={q:null,ph:'aim',c:null,r:null,show:false,run:0,ok:0},G={ph:'menu',i:0,score:0,nr:false,lv:'free',q:null,c:null,r:null,log:[],t:0};
+const P={q:null,ph:'aim',c:null,r:null,show:false,run:0,ok:0},G={ph:'menu',i:0,score:0,miss:0,gain:0,over:false,none:false,rank:-1,id:0,lv:'free',q:null,c:null,r:null,log:[],t:0};
 const cur=()=>view==='game'?G:P;
 const cellsOf=c=>c.side?1-c.side*c.x:0;
 const fv=(p,i)=>{const e=$(p+i),v=parseFloat(e.value),n=clamp(Number.isFinite(v)?v:0,+e.min,+e.max);return n};
@@ -335,13 +338,18 @@ function newP(){const k=drill;P.q=k==='free'?readQ('f'):k==='mix'?make(weak(),tr
   P.c=ctl(P.q);P.ph='aim';P.r=null;P.show=false;render()}
 /* 직접 설정에서 다음 코스: 새 값을 뽑아 입력칸까지 채운다 */
 function nextP(){if(drill==='free'){const q=make(weak(),Math.random()<.9);$('fd').value=+q.d.toFixed(2);$('fh').value=Math.abs(q.h).toFixed(2);$('fs').value=q.h<0?-1:1;$('fc').value=q.c;S.f=['d','h','s','c'].map(j=>$('f'+j).value);save()}newP();document.querySelector('main').scrollTop=0}
-function startG(lv){Object.assign(G,{lv,i:0,score:0,nr:false,log:[]});nextG()}
-/* 코스는 항상 무작위: 유형도 고르게 뽑는다 */
-const stage=()=>make(['dir','up','down','long'][Math.random()*4|0],Math.random()<.88);
-/* 스코어: 홀인마다 −1. 못 넣으면 끝 */
-const sc=v=>v<0?'−'+-v:String(v),recK=lv=>lv+'/0';
-const goNext=()=>{G.i++;nextG()},stopG=()=>{G.ph='end';render()};
-function nextG(){G.at=performance.now();G.q=stage();G.c=ctl(G.q);G.ph='aim';G.r=null;G.t=lim();render()}
+function startG(lv){Object.assign(G,{lv,i:0,score:0,miss:0,gain:0,over:false,none:false,rank:-1,id:Date.now(),log:[]});nextG()}
+/* 코스는 항상 무작위로 뽑되, 스테이지가 오를수록 범위가 어려워진다: [이 스테이지까지, 유형, 거리, 컵 수] */
+const TIER=[[2,['dir'],3,6,.5,3],[4,['up','down'],3,7,.5,4],[7,['dir','up','down'],5,10,1,5.5],[10,['dir','up','down','long'],6,12,2,10],[1e9,['up','down','long'],8,14,4,15]];
+const stage=(i=G.i)=>{const[,k,a,b,x,y]=TIER.find(t=>i<t[0]);return make(k[Math.random()*k.length|0],Math.random()<.88,[a,b,x,y])};
+/* 스코어: 홀인 −1, 10m 이상이거나 한 클럽 이상이면 이글 퍼트로 −2. 놓치면 기회가 하나 줄고 같은 스테이지를 새 코스로 다시 친다 */
+const sc=v=>v<0?'−'+-v:String(v),eagle=q=>q.d>=10||Math.abs(q.c)>=6,lives=()=>LV.find(l=>l[0]===G.lv)[4];
+const lose=()=>{G.miss++;G.gain=0;G.over=G.miss>=lives()};
+/* 내 기록 톱 10: 한 판이 한 줄. 넣을 때마다 고쳐 두어 중간에 나가도 남는다 */
+const topOf=lv=>S.top[lv]||(S.top[lv]=[]);
+function keepTop(){const t=topOf(G.lv).filter(x=>x.id!==G.id),x={id:G.id,score:G.score,st:G.log.filter(l=>l.holed).length};t.push(x);t.sort((a,b)=>a.score-b.score||b.st-a.st||a.id-b.id);t.length=Math.min(10,t.length);S.top[G.lv]=t;G.rank=t.indexOf(x);tl=G.lv}
+const goNext=()=>{if(G.r&&G.r.holed)G.i++;nextG()},stopG=()=>{G.ph='end';render()};
+function nextG(){G.at=performance.now();G.q=stage();G.c=ctl(G.q);G.none=false;G.ph='aim';G.r=null;G.t=lim();render()}
 const lim=()=>LV.find(l=>l[0]===G.lv)[1];
 
 /* ---- 치기 ---- */
@@ -350,8 +358,7 @@ function rec(k,ok){const a=S.st[k];a.push(ok?1:0);if(a.length>100)a.shift()}
 const rate=a=>a.length?a.filter(v=>v).length/a.length:0,last20=k=>S.st[k].slice(-20);
 function shoot(auto,pull=0){const s=cur();if(s.ph!=='aim')return;wake();const c=s.c,q=s.q,r=sim(q,c.side,cellsOf(c),c.hit);s.r=r;s.ph='roll';r.auto=auto;r.pull=pull;
   if(!s.show){if(q.c)rec('dir',r.latOK);if(q.h)rec(q.kind,r.powOK)}
-  if(s===P){P.run++;if(r.holed)P.ok++}else{if(r.holed)G.score--;G.log.push({q,hit:c.hit,cells:cellsOf(c),side:c.side,n:r.n,holed:r.holed,left:r.left});
-    const k=recK(G.lv),t=S.rec[k],st=G.log.filter(l=>l.holed).length;if(r.holed&&(!t||G.score<t.score||G.score===t.score&&st>t.st)){S.rec[k]={score:G.score,st};G.nr=true}}
+  if(s===P){P.run++;if(r.holed)P.ok++}else{if(r.holed)G.score-=G.gain=eagle(q)?2:1;else lose();G.log.push({q,hit:c.hit,cells:cellsOf(c),side:c.side,n:r.n,holed:r.holed,left:r.left,gain:G.gain});if(r.holed)keepTop()}
   save();render();roll(s,r,q,c)}
 /* 누르면 건너뛴다. 들어가는 공은 첫 번째에 컵 앞까지, 두 번째에 결과로 */
 let skip=0,pl=null;const FX=1500;
@@ -532,10 +539,10 @@ function render(){const g=view==='game',s=cur(),playing=view==='practice'||g&&['
   $('green').value=S.green;$('form').value=S.form;$('flow').checked=S.flow;$('snd').checked=S.snd;$('pullc').checked=S.pull;$('how').hidden=!S.pull;
   if(view==='practice')$('chips').innerHTML=DR.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===drill}">${n}</button>`).join('');
   $('stats').hidden=view!=='stats';if(view==='stats')stats();if(view==='guide')guide();
-  if(g&&G.ph==='menu')$('lv').innerHTML=LV.map(([k,,t,n])=>`<button data-l="${k}" ${k==='free'?'class="go"':''}><span class="num">${t}</span><span>${n}</span><span style="font-size:14px">${(b=>b?`최고 ${sc(b.score)} (${b.st}개)`:'기록 없음')(S.rec[recK(k)])}</span></button>`).join('');
+  if(g&&G.ph==='menu')$('lv').innerHTML=LV.map(([k,,t,n])=>`<button data-l="${k}" ${k==='free'?'class="go"':''}><span class="num">${t}</span><span>${n}</span><span style="font-size:14px">${(b=>b?`최고 ${sc(b.score)} (${b.st}개)`:'기록 없음')(topOf(k)[0])}</span></button>`).join('');
   if(g&&G.ph==='end')endG();
   if(!playing)return;
-  const q=s.q,done=s.ph==='done';if(g)$('hl').innerHTML=`<span>스테이지 ${G.i+1}</span><b>${sc(G.score+(s.ph==='roll'&&s.r.holed?1:0))}</b>${done&&s.r.holed?'<i>홀인 −1</i>':''}`;$('hl').hidden=!g;$('rd').hidden=s.ph!=='roll';$('cad').hidden=s.ph==='roll';$('hd').textContent=f2(q.d)+'m';
+  const q=s.q,done=s.ph==='done';if(g){const won=s.ph==='roll'&&s.r.holed,used=G.miss-(s.ph==='roll'&&!s.r.holed?1:0),n=lives();$('hl').innerHTML=`<span>스테이지 ${G.i+1}</span><b>${sc(G.score+(won?G.gain:0))}</b>${n>1?`<span class="lf" role="img" aria-label="남은 기회 ${n-used}번">${Array.from({length:n},(_,i)=>`<u${i<n-used?'':' class="x"'}></u>`).join('')}</span>`:''}${eagle(q)?'<em>이글 퍼트 −2</em>':''}${done&&s.r.holed?`<i>${G.gain===2?'이글':'홀인'} −${G.gain}</i>`:''}`}$('hl').hidden=!g;$('rd').hidden=s.ph!=='roll';$('cad').hidden=s.ph==='roll';$('hd').textContent=f2(q.d)+'m';
   $('hh').textContent=q.h?(q.h>0?'▲ ':'▼ ')+f2(Math.abs(q.h)):'평지';$('hh').className=q.h>0?'up':q.h<0?'down':'';$('hc').textContent=cupT(q.c);$('hc').className='num'+(Math.abs(q.c)<6?'':q.c%3?' long':' club');
   $('bar').hidden=!g||!lim();$('say').textContent='';$('say').hidden=true;
   const lockD=!g&&['up','down'].includes(drill),lockP=!g&&drill==='dir';
@@ -543,20 +550,22 @@ function render(){const g=view==='game',s=cur(),playing=view==='practice'||g&&['
   $('hit').disabled=s.ph!=='aim';$('hint').disabled=s.ph!=='aim';$('sol').innerHTML=!g&&s.show?steps(q):'';
   $('mat').style.display=lockD?'none':'';if(s.ph==='roll')$('sol').innerHTML='';map(q);live();if(g)tickUI();
   if(done){draw(s,s.r.end);result(s,g)}}
-function result(s,g){const r=s.r,q=s.q,c=s.c,why=[];
-  if(r.bounce)why.push(r.powOK?`방향이 ${f1(Math.abs(r.miss))}컵 벗어나고 ${f1(r.over)}m 길어 홀을 돌아 나왔습니다.`:`${f1(r.over)}m 길게 쳐서 튕겼습니다. 이 그린의 한계는 ${f1(maxOver())}m입니다.`);
+function result(s,g){const r=s.r,q=s.q,c=s.c,why=[],end=g&&G.over,left=g?lives()-G.miss:0;
+  if(r.none);else if(r.bounce)why.push(r.powOK?`방향이 ${f1(Math.abs(r.miss))}컵 벗어나고 ${f1(r.over)}m 길어 홀을 돌아 나왔습니다.`:`${f1(r.over)}m 길게 쳐서 튕겼습니다. 이 그린의 한계는 ${f1(maxOver())}m입니다.`);
   else if(!r.powOK||!r.holed&&Math.abs(r.over)>.4)why.push(r.over<0?`${f1(-r.over)}m 덜 쳤습니다.`:`공식보다 ${f1(r.over)}m 더 쳤습니다.`);
   if(!r.latOK&&!r.bounce)why.push(`방향이 ${r.miss>0?'오른쪽':'왼쪽'}으로 ${f1(Math.abs(r.miss))}컵 벗어났습니다.`+(Math.abs(q.c)>=1&&Math.abs(q.c)-Math.abs(r.req)>=.5?` 길게 쳐서 ${f1(Math.abs(q.c))}컵이 ${f1(Math.abs(r.req))}컵만 휘었습니다.`:''));
-  $('res').innerHTML=`<h2>${r.holed?(g?'홀인! −1':'홀인!'):g?`스테이지 ${G.i+1}에서 끝났습니다`:r.bounce?'튕겨 나왔습니다':'다시 계산해 볼까요'}</h2>${g&&!r.holed?`<p><b>최종 스코어 ${sc(G.score)}${G.nr?', 최고 기록!':''}</b></p>`:''}<p>${r.auto?'시간이 끝나 그대로 쳤습니다. ':''}${r.holed?(r.over>.7?'길게 쳐서 덜 휘었습니다.':'계산이 맞았습니다.'):why.join(' ')+` 홀까지 ${g?f2(r.left):f1(r.left)}m 남았습니다.`}</p><p>내 선택: ${c.side?`${c.side<0?'왼쪽':'오른쪽'} ${cellsOf(c).toFixed(2)}칸`:'똑바로'}, ${f1(c.hit)}m</p><ul class="sol">${steps(q)}</ul><div class="two">${g?r.holed?'<button id="quit">그만하기</button><button class="go" id="next">다음 스테이지</button>':'<button id="quit">기록 보기</button><button class="go" id="re2">다시 도전</button>':'<button id="again">다시 치기</button><button class="go" id="next">다음 코스</button>'}</div>`}
-function endG(){const L=G.log,t=S.rec[recK(G.lv)],ok=L.filter(l=>l.holed).length,b=Object.keys(KN).filter(k=>S.st[k].length>2).map(k=>[k,rate(last20(k))]).sort((a,b)=>a[1]-b[1])[0];
-  $('end').innerHTML=`<h2>스코어 ${sc(G.score)}</h2><p style="margin:0">${L.length&&L[L.length-1].none?'시간 안에 치지 못했습니다. ':''}${ok?`${ok}스테이지를 통과했습니다.`:'이번에는 통과한 스테이지가 없습니다.'}${G.nr?' 최고 기록입니다!':t?` 최고 기록은 ${sc(t.score)} (${t.st}스테이지)입니다.`:''}${b&&b[1]<.8?` 요즘 가장 약한 유형은 ‘${KN[b[0]]}’입니다.`:''}</p><div class="btns"><button class="go" id="re">다시 도전</button>${b&&b[1]<.8?`<button id="wk" data-k="${b[0]==='long'?'down':b[0]}">약한 유형 연습</button>`:''}<button id="tomenu">게임 설정</button></div>
-  <ol>${L.map((l,i)=>`<li><b class="num" style="font-size:24px">${i+1}</b><div>${f2(l.q.d)}m, ${l.q.h?(l.q.h>0?'오르막 ':'내리막 ')+f2(Math.abs(l.q.h)):'평지'}, ${cupT(l.q.c)}${Math.abs(l.q.c)>=6?` (${f1(Math.abs(l.q.c))}컵)`:''}<small>공식 ${f1(Math.abs(l.q.c)/l.q.d*10)}도 ${f1(l.n)}m / ${l.none?'치지 못함':`내 선택 ${l.side&&l.q.c&&l.side!==Math.sign(l.q.c)?'반대쪽 ':''}${f1(l.cells*10)}도 ${f1(l.hit)}m`}</small></div><b>${l.holed?'−1':'실패'}</b></li>`).join('')}</ol>`}
+  $('res').innerHTML=`<h2>${r.holed?(g?`${G.gain===2?'이글':'홀인'}! −${G.gain}`:'홀인!'):end?`스테이지 ${G.i+1}에서 끝났습니다`:r.none?'시간이 끝났습니다':r.bounce?'튕겨 나왔습니다':g?'아깝습니다':'다시 계산해 볼까요'}</h2>${end?`<p><b>최종 스코어 ${sc(G.score)}${G.rank>=0?`, ${G.rank?`내 기록 ${G.rank+1}위`:'최고 기록!'}`:''}</b></p>`:g&&!r.holed?`<p><b>기회가 ${left}번 남았습니다.</b> 새 코스로 다시 칩니다.</p>`:''}<p>${r.none?'시간 안에 치지 못했습니다.</p>':(r.auto?'시간이 끝나 그대로 쳤습니다. ':'')+(r.holed?(r.over>.7?'길게 쳐서 덜 휘었습니다.':'계산이 맞았습니다.'):why.join(' ')+` 홀까지 ${g?f2(r.left):f1(r.left)}m 남았습니다.`)+`</p><p>내 선택: ${c.side?`${c.side<0?'왼쪽':'오른쪽'} ${cellsOf(c).toFixed(2)}칸`:'똑바로'}, ${f1(c.hit)}m</p>`}<ul class="sol">${steps(q)}</ul><div class="two">${g?!end?`<button id="quit">그만하기</button><button class="go" id="next">${r.holed?'다음 스테이지':'다시 치기'}</button>`:'<button id="quit">기록 보기</button><button class="go" id="re2">다시 도전</button>':'<button id="again">다시 치기</button><button class="go" id="next">다음 코스</button>'}</div>`}
+function endG(){const L=G.log,t=topOf(G.lv)[0],ok=L.filter(l=>l.holed).length,b=Object.keys(KN).filter(k=>S.st[k].length>2).map(k=>[k,rate(last20(k))]).sort((a,b)=>a[1]-b[1])[0];
+  $('end').innerHTML=`<h2>스코어 ${sc(G.score)}</h2><p style="margin:0">${ok?`${ok}스테이지를 통과했습니다.`:'이번에는 통과한 스테이지가 없습니다.'}${G.rank===0?' 최고 기록입니다!':t?`${G.rank>0?` 내 기록 ${G.rank+1}위입니다.`:''} 최고 기록은 ${sc(t.score)} (${t.st}스테이지)입니다.`:''}${b&&b[1]<.8?` 요즘 가장 약한 유형은 ‘${KN[b[0]]}’입니다.`:''}</p><div class="btns"><button class="go" id="re">다시 도전</button>${b&&b[1]<.8?`<button id="wk" data-k="${b[0]==='long'?'down':b[0]}">약한 유형 연습</button>`:''}<button id="tomenu">게임 설정</button></div>
+  <ol>${L.map((l,i)=>`<li><b class="num" style="font-size:24px">${i+1}</b><div>${f2(l.q.d)}m, ${l.q.h?(l.q.h>0?'오르막 ':'내리막 ')+f2(Math.abs(l.q.h)):'평지'}, ${cupT(l.q.c)}${Math.abs(l.q.c)>=6?` (${f1(Math.abs(l.q.c))}컵)`:''}<small>공식 ${f1(Math.abs(l.q.c)/l.q.d*10)}도 ${f1(l.n)}m / ${l.none?'치지 못함':`내 선택 ${l.side&&l.q.c&&l.side!==Math.sign(l.q.c)?'반대쪽 ':''}${f1(l.cells*10)}도 ${f1(l.hit)}m`}</small></div><b>${l.holed?'−'+(l.gain||1):'실패'}</b></li>`).join('')}</ol>`}
 /* 기록: 최근 20번의 성공률과 그 앞 20번과의 차이 */
 const SN={dir:['방향','공 놓는 자리'],up:['오르막 거리','더해서 치기'],down:['내리막 거리','빼서 치기'],long:['가파른 내리막 거리','배수까지 곱해 빼기']};
+let tl='free';
 function stats(){const any=Object.keys(SN).some(k=>S.st[k].length),ks=Object.keys(SN).filter(k=>S.st[k].length>=5).sort((a,b)=>rate(last20(a))-rate(last20(b))),w=ks[0]&&rate(last20(ks[0]))<.8?ks[0]:'';
   $('stats').innerHTML=`<h2>내 기록</h2><p>${any?'풀이를 보지 않고 친 최근 20번의 성공률입니다.':'퍼팅하면 성공률이 여기에 쌓입니다.'}</p><ul class="sk">${Object.entries(SN).map(([k,[t,u]])=>{const a=last20(k),b=S.st[k].slice(-40,-20),v=Math.round(rate(a)*100),df=v-Math.round(rate(b)*100);
     return `<li><div><b>${t}</b><small>${a.length?`${a.length}번 중 ${a.filter(x=>x).length}번 성공${b.length>=10?` · 그 전보다 ${df?Math.abs(df)+'%p '+(df>0?'올랐습니다':'내렸습니다'):'그대로입니다'}`:''}`:u}</small></div><b class="num">${a.length?v+'%':'–'}</b><div class="mt" aria-hidden="true"><i style="width:${a.length?v:0}%"></i></div>${k===w?`<button data-k="${k==='long'?'down':k}">가장 약한 유형입니다. 연습하기</button>`:''}</li>`}).join('')}</ul>
-  <div><h3>게임모드 최고 기록</h3><div class="bst">${LV.map(([k,,t])=>{const b=S.rec[recK(k)];return `<div><span>${t}</span><b class="num">${b?sc(b.score):'–'}</b><span>${b?b.st+'스테이지':'기록 없음'}</span></div>`}).join('')}</div></div>`}
+  <div><h3>게임모드 내 기록</h3><div class="bst">${LV.map(([k,,t])=>{const b=topOf(k)[0];return `<button data-t="${k}" aria-pressed="${k===tl}"><span>${t}</span><b class="num">${b?sc(b.score):'–'}</b><span>${b?b.st+'스테이지':'기록 없음'}</span></button>`}).join('')}</div>
+  ${topOf(tl).length?`<ol class="top">${topOf(tl).map((x,i)=>{const d=new Date(x.id);return `<li${x.id===G.id?' class="me"':''}><span>${i+1}위</span><b class="num">${sc(x.score)}</b><span>${x.st}스테이지</span><span>${d.getMonth()+1}월 ${d.getDate()}일</span></li>`}).join('')}</ol>`:''}</div>`}
 function guide(){const row=(h,b)=>`<tr>${h?`<th>${b.join('</th><th>')}</th>`:`<td>${b.join('</td><td>')}</td>`}</tr>`,cap=t=>`<caption class="note" style="text-align:left;padding-bottom:4px">${t}</caption>`;
   $('tspd').innerHTML=cap('평지 기준 (m/s)')+`<thead>${row(1,['그린','3m','5m','7m','10m','15m'])}</thead><tbody>${[['vf','매우 빠름'],['f','빠름'],['sf','약간 빠름'],['n','보통']].map(([g,t])=>row(0,[t+' '+GS[g],...[3,5,7,10,15].map(m=>speed(m,g).toFixed(1))])).join('')}</tbody>`;
   $('tmax').textContent=`똑바로 쳐도 매우 빠름 ${f1(maxOver('vf'))}m, 보통 ${f1(maxOver('n'))}m 길게까지입니다.`}
@@ -604,7 +613,8 @@ const pMove=e=>{if(!pl||e.pointerId!==pl.id)return;const dx=e.clientX-pl.x,dy=e.
 const pEnd=e=>{if(!pl||e.pointerId!==pl.id)return;const p=pl;pl=null;if(p.m===2){const v=p.st>=1&&performance.now()-p.stT<120&&Math.abs(p.v-p.st)<=1?p.st:p.v;if(v>=1&&cur().ph==='aim'){cur().c.hit=v;live();fire(v)}}else if(!p.m&&p.el===mt)mx(e);pullUI();if(cur().ph==='aim')draw(cur())};
 const pStop=()=>{if(!pl)return;pl=null;pullUI();if(cur().ph==='aim')draw(cur())};
 /* 시간이 끝났을 때: 당기던 중이면 그 세기로 치고, 아니면 거기서 끝 */
-function timeUp(){const v=pl&&pl.m===2?pl.v:0;pl=null;pullUI();if(v>=1){G.c.hit=v;live();shoot(true,v)}else{const q=G.q;G.log.push({q,none:true,hit:0,cells:0,side:0,n:Math.max(1,need(q.d,q.h)),holed:false,left:q.d});stopG()}}
+function timeUp(){const v=pl&&pl.m===2?pl.v:0;pl=null;pullUI();if(v>=1){G.c.hit=v;live();shoot(true,v)}else{const q=G.q;G.log.push({q,none:true,hit:0,cells:0,side:0,n:Math.max(1,need(q.d,q.h)),holed:false,left:q.d});lose();G.none=true;G.r=noShot(q);G.ph='done';render()}}
+function noShot(q){return{none:true,holed:false,bounce:false,end:0,over:0,miss:0,left:q.d,X:()=>0}}
 const pd=$('pull');pd.onpointerdown=e=>{if(e.target.closest('button'))return;e.preventDefault();pd.focus({preventScroll:true,focusVisible:false});pStart(e,pd)};pd.onpointermove=pMove;pd.onpointerup=pEnd;pd.onpointercancel=pStop;
 pd.onkeydown=e=>{if(e.target!==pd||cur().ph!=='aim')return;const k={ArrowDown:.5,ArrowUp:-.5}[e.key];if(k){e.preventDefault();pl=pl||{id:-1,m:2,v:0,st:0,stT:0};pl.v=clamp(pl.v+k,0,35);pullUI();draw(cur())}else if(e.key==='Enter'&&pl&&pl.id===-1)pEnd({pointerId:-1});else if(e.key==='Escape')pStop()};
 pd.onblur=()=>{if(pl&&pl.id===-1)pStop()};
@@ -629,19 +639,19 @@ $('chips').onclick=e=>{const b=e.target.closest('button');if(b){drill=b.dataset.
 $('green').onchange=e=>{S.green=e.target.value;save();P.ph!=='aim'?newP():render()};$('form').onchange=e=>{S.form=e.target.value;save();P.ph!=='aim'?newP():render()};
 $('snd').onchange=e=>{S.snd=e.target.checked;save();if(S.snd){wake();setTimeout(()=>{hitSound(8);tap(8)},120);setTimeout(cupSound,600)}};
 /* 기록 초기화: 브라우저 확인창은 막히는 곳이 있어 버튼 자리에서 한 번 더 묻는다 */
-let rs=0;const hasRec=()=>Object.values(S.st).some(a=>a.length)||Object.keys(S.rec).length>0;
+let rs=0;const hasRec=()=>Object.values(S.st).some(a=>a.length)||Object.values(S.top).some(a=>a.length);
 function rstUI(){$('rst').innerHTML=rs===1?'<span>성공률과 최고 기록을 모두 지울까요? 되돌릴 수 없습니다.</span><button data-r="0">취소</button><button class="del" data-r="2">지우기</button>':`<button data-r="1" ${rs===2||!hasRec()?'disabled':''}>${rs===2?'기록을 지웠습니다':hasRec()?'기록 초기화':'지울 기록이 없습니다'}</button>`}
-$('rst').onclick=e=>{const b=e.target.closest('button');if(!b)return;rs=+b.dataset.r;if(rs===2){for(const k in S.st)S.st[k]=[];S.rec={};S.best={};save()}render()};
+$('rst').onclick=e=>{const b=e.target.closest('button');if(!b)return;rs=+b.dataset.r;if(rs===2){for(const k in S.st)S.st[k]=[];S.rec={};S.top={};S.best={};G.rank=-1;save()}render()};
 $('pullc').onchange=e=>{S.pull=e.target.checked;save();render()};
 $('flow').onchange=e=>{S.flow=e.target.checked;save();render()};
 const FI=['d','h','s','c'];for(const p of['f']){if(S[p])FI.forEach((i,n)=>$(p+i).value=S[p][n]);FI.forEach(i=>$(p+i).addEventListener('input',()=>{const e=$(p+'h');if(+e.value>1)e.value=1;if(+e.value<0)e.value=0;S[p]=FI.map(j=>$(p+j).value);save();newP()}))}
 function route(){pl=null;const h=location.hash.slice(1),was=view;view=['practice','game','stats','calc','guide'].includes(h)?h:'practice';for(const s of[P,G])if(s.ph==='roll'){cancelAnimationFrame(raf);s.ph='done';cv.style.transform=''}if(was==='game'&&view!=='game'){G.ph='menu'}render()}
-$('stats').onclick=e=>{const b=e.target.closest('button');if(b){drill=b.dataset.k;newP();location.hash='practice'}};
+$('stats').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.t){tl=b.dataset.t;stats()}else if(b){drill=b.dataset.k;newP();location.hash='practice'}};
 addEventListener('hashchange',()=>{setOpen=false;route();document.querySelector('main').scrollTop=0});
 $('gear').onclick=()=>{setOpen=!setOpen;render()};cv.onclick=()=>{if(cur().ph==='roll')skip++};
 const ro=new ResizeObserver(()=>{const s=cur();if(!$('play').hidden&&s.ph!=='roll')draw(s,s.ph==='done'?s.r.end:null)});ro.observe(cv);
 let shown=0;const flow=t=>{requestAnimationFrame(flow);if(!S.flow||t-shown<31||document.hidden||$('play').hidden)return;const s=cur();if(s.ph==='roll'||!s.q||!s.q.c)return;shown=t;draw(s,s.ph==='done'?s.r.end:null)};requestAnimationFrame(flow);
-function start(d){if(d&&d.drill)drill=d.drill;newP();if(d&&d.G&&d.G.q){Object.assign(G,d.G);if(['roll','done'].includes(G.ph)){G.r=sim(G.q,G.c.side,cellsOf(G.c),G.c.hit)}if(!LV.some(l=>l[0]===G.lv))Object.assign(G,{ph:'menu',lv:'free',log:[],score:0,i:0})}
+function start(d){if(d&&d.drill)drill=d.drill;newP();if(d&&d.G&&d.G.q){Object.assign(G,d.G);if(['roll','done'].includes(G.ph)){G.r=G.none?noShot(G.q):sim(G.q,G.c.side,cellsOf(G.c),G.c.hit)}if(!LV.some(l=>l[0]===G.lv))Object.assign(G,{ph:'menu',lv:'free',log:[],score:0,i:0})}
   if(d&&d.P&&d.P.q&&d.P.ph==='aim')Object.assign(P,d.P);route()}
 if(document.fonts&&document.fonts.load)document.fonts.load('40px "Do Hyeon"','홀인!').catch(()=>{});
 const hot=window.claude&&window.claude.hot;
