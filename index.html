@@ -159,7 +159,7 @@ th{color:var(--soft);font-weight:500;font-size:14px}
 <main>
 <div class="set" id="setbar">
 <label>그린 빠르기<select id="green"><option value="vf">매우 빠름</option><option value="f">빠름</option><option value="sf">약간 빠름</option><option value="n">보통</option></select></label>
-<label>거리 공식<select id="form"><option value="han">골프존 공식 (2025년)</option><option value="lee">20% 공식</option></select></label>
+<label>거리 공식<select id="form"><option value="han">기본 공식 (2025년)</option><option value="p20">20% 공식</option></select></label>
 <label class="ck"><input type="checkbox" id="flow" checked>격자 눈금을 좌우 경사 따라 흐르게</label>
 <label class="ck"><input type="checkbox" id="snd" checked>효과음과 진동</label>
 <label class="ck"><input type="checkbox" id="pullc" checked>당겨치기 (끄면 버튼으로 치기)</label>
@@ -236,7 +236,7 @@ th{color:var(--soft);font-weight:500;font-size:14px}
 <tr><td>빠름</td><td>× 1.2</td><td>0.50부터 × 1.2</td></tr>
 <tr><td>약간 빠름, 보통</td><td>그대로</td><td>그대로</td></tr></tbody></table></section>
 <section><h2>4. 넣는 요령</h2><ul class="tips">
-<li><b>7m 안쪽은 1&amp;1.</b> 1컵 빼고 1m 더 칩니다. (이용희 프로)</li>
+<li><b>7m 안쪽은 1&amp;1.</b> 1컵 빼고 1m 더 칩니다.</li>
 <li><b>3m 안쪽은 절반.</b> 세게 칠 때는 컵 수의 절반만 보고 1m 더 칩니다.</li>
 <li><b>너무 세면 튕깁니다.</b> <span id="tmax"></span></li>
 <li><b>1클럽 반이 넘으면</b> 홀 옆에 붙이는 것이 목표입니다.</li>
@@ -246,7 +246,7 @@ th{color:var(--soft);font-weight:500;font-size:14px}
 <tr><td>한 클럽</td><td>6컵</td><td>한 클럽 반보다 더</td><td>10~11컵</td></tr><tr><td>한 클럽 이상</td><td>7컵</td><td>두 클럽</td><td>12컵</td></tr><tr><td>한 클럽보다 더</td><td>8컵</td><td>두 클럽보다 더</td><td>13~14컵</td></tr><tr><td>한 클럽 반</td><td>9컵</td><td>두 클럽 반</td><td>15컵</td></tr></tbody></table></section>
 <section><h2>거리별 볼스피드</h2><table id="tspd"></table></section>
 <details><summary>참고 자료와 한계</summary>
-<ul class="tips"><li><a href="https://youtu.be/V7uDnS-zmUY">한 칸과 10도</a> (2025년 11월)</li><li><a href="https://youtu.be/DrQwX5fqBtA">약간 빠름 거리 계산</a> (2025년 11월)</li><li><a href="https://youtu.be/v82xvdYkEuw">매우 빠름 거리 계산</a> (2025년 11월)</li><li><a href="https://youtu.be/UwaDZzi_4fI">빠름 거리 계산</a> (2025년 12월)</li><li><a href="https://youtu.be/sutlERhhZS8">홀컵 계산과 1&amp;1</a> (2025년 3월)</li><li><a href="https://youtu.be/UACFuJgrQv4">오르막 20%, 내리막 10%</a> (2025년 3월)</li><li><a href="https://youtu.be/MKwSidcvJzA">캐디가 부르는 컵</a> (2025년 1월)</li><li><a href="https://youtu.be/6azIgyec30E">보통 그린의 빠르기 2.3</a> (2024년 4월, 이후 자료 없음)</li><li><a href="https://www.paulhurrion.com/media/entering-the-drop-zone/">홀에 들어가는 최대 속도</a> (영문)</li></ul>
+<ul class="tips"><li><a href="https://youtu.be/V7uDnS-zmUY">한 칸과 10도</a> (2025년 11월)</li><li><a href="https://youtu.be/DrQwX5fqBtA">약간 빠름 거리 계산</a> (2025년 11월)</li><li><a href="https://youtu.be/v82xvdYkEuw">매우 빠름 거리 계산</a> (2025년 11월)</li><li><a href="https://youtu.be/UwaDZzi_4fI">빠름 거리 계산</a> (2025년 12월)</li><li><a href="https://youtu.be/sutlERhhZS8">홀컵 계산과 1&amp;1</a> (2025년 3월)</li><li><a href="https://youtu.be/UACFuJgrQv4">오르막 20%, 내리막 10%</a> (2025년 3월)</li><li><a href="https://youtu.be/MKwSidcvJzA">캐디가 부르는 컵</a> (2025년 1월)</li><li><a href="https://youtu.be/6azIgyec30E">보통 그린의 빠르기 2.3</a> (2024년 4월, 이후 자료 없음)</li></ul>
 <p style="margin-top:12px">골프존과 관련 없는 비공식 연습 도구라 실제 기계와 다를 수 있습니다. 보통 그린은 최신 공식 자료가 없어 약간 빠름과 똑같이 계산하고 볼스피드는 추정했습니다. 튕기는 기준은 퍼팅 연구 값으로 계산했습니다.</p></details>
 </article>
 </main>
@@ -256,7 +256,7 @@ th{color:var(--soft);font-weight:500;font-size:14px}
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const KEY='putt1',KN={dir:'공 위치',up:'오르막',down:'내리막',long:'가파른 내리막'};
 let S={flow:true,snd:true,pull:true,green:'vf',form:'han',st:{dir:[],up:[],down:[],long:[]},best:{},rec:{},g:null,f:null};
-try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));if(S.form==='lee')S.form='p20'}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ---- 퍼팅 공식 ---- */
@@ -264,7 +264,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
    STEEP부터만 빠름 1.2배, 매우 빠름 1.3배. 약간 빠름과 보통은 그대로 */
 const STEEP=()=>S.green==='f'?.5:.3,steep=h=>Math.round(-h*100)>=STEEP()*100;
 const mult=h=>S.green==='f'?(h>0||steep(h)?1.2:1):S.green==='vf'?(h>0?1.5:steep(h)?1.3:1):1;
-const need=(d,h)=>S.form==='lee'?(d+10*h)*(h>0?1.2:h<0?.9:1):d+10*h*mult(h);
+const need=(d,h)=>S.form==='p20'?(d+10*h)*(h>0?1.2:h<0?.9:1):d+10*h*mult(h);
 /* 평지 볼스피드(m/s). 공식 영상에서 굴려 확인한 [거리, 볼스피드]이고 사이 거리는 이어서 구한다.
    표 밖은 거리의 제곱근에 비례. 보통은 공식 값이 없어 약간 빠름에서 빠르기 비율로 구한다 */
 const GS={vf:3.1,f:2.8,sf:2.6,n:2.3},BS={vf:[[5,3],[7,3.5],[10,4.2],[12,4.4],[15,4.9]],f:[[3,2.4],[5,3.1],[7,3.7],[10,4.4],[15,5.2],[16,5.4]],sf:[[3,2.5],[5,3.2],[7,3.9],[10,4.7],[15,5.6],[20,6.3]]};
@@ -273,7 +273,7 @@ const speed=(m,g=S.green)=>{if(g==='n')return speed(m,'sf')*Math.sqrt(GS.sf/GS.n
 /* 홀을 o(m) 지나갈 세기로 칠 때 남는 휨의 비율. 마찰이 일정하고 경사가 고른 면에서 구한 식.
    0.25m까지는 거리 반올림으로 보고 줄이지 않으며, 1m부터 식 그대로다 */
 const keep=(n,over)=>{const o=clamp((over-.25)*4/3,0,Math.max(0,over));return o?1+o/n*Math.log(o/(n+o)):1};
-/* 홀 한가운데로 가도 초속 1.63m(Holmes 1991, Penner 2002)를 넘으면 뒤쪽 턱을 맞고 튕긴다.
+/* 홀 한가운데로 가도 초속 1.63m(퍼팅 연구 값)를 넘으면 뒤쪽 턱을 맞고 튕긴다.
    감속은 그 그린의 10m 볼스피드에서 구하므로, 홀을 몇 m 지나갈 세기까지 들어가는지로 바뀐다 */
 const maxOver=(g=S.green,u=0)=>1.63**2*10/speed(10,g)**2*(1-u**6);
 /* c: 컵 수(+ 오른쪽, - 왼쪽), cells: 조준 끝에서 떨어진 칸, hit: 칠 거리.
@@ -310,10 +310,10 @@ function steps(q){const a=Math.abs(q.c),side=q.c<0?'왼쪽':'오른쪽',k=a/q.d,
   o.push(a?`<li><b>방향: ${a>=6?clubT(a)+' = ':''}${f1(a)}컵 ÷ ${f1(q.d)}m = ${k.toFixed(2)}칸</b>${side} 끝에서 ${k.toFixed(2)}칸 떼고 ${side} 끝으로${k>2?'. 매트 범위를 넘습니다':''}</li>`:'<li><b>방향: 똑바로</b></li>');
   const n=need(q.d,q.h),m=Math.abs(q.h)*10,u=q.h>0;let t;
   if(!q.h)t='평지라 그대로';
-  else if(S.form==='lee')t=`${f1(q.d)} ${u?'+':'−'} ${f1(m)}, ${u?'20% 더하기':'10% 빼기'}`;
+  else if(S.form==='p20')t=`${f1(q.d)} ${u?'+':'−'} ${f1(m)}, ${u?'20% 더하기':'10% 빼기'}`;
   else{const x=mult(q.h);t=`${f1(q.d)} ${u?'+':'−'} ${f1(m)}${x>1?` × ${x}`:''}`}
   o.push(n>=1?`<li><b>거리: ${f1(n)}m 치기</b>${t}</li>`:`<li><b>거리: 살짝 대기만 (1m)</b>내리막이 커서 가장 약하게 칩니다.</li>`);
-  /* 이용희 프로의 1&1: 7m 안쪽은 1m 길게, 1컵 덜(3m 안쪽은 절반). 실제로 들어갈 때만 보여 준다 */
+  /* 1&1: 7m 안쪽은 1m 길게, 1컵 덜(3m 안쪽은 절반). 실제로 들어갈 때만 보여 준다 */
   const p=one(q);if(p)o.push(`<li><b>1&amp;1: ${f1(p.c)}컵만 보고 ${f1(p.n)}m</b>${side} 끝에서 ${p.k.toFixed(2)}칸 떼기 (${p.half?'컵 절반':'1컵 빼고'}, 1m 길게)</li>`);return o.join('')}
 function one(q){const a=Math.abs(q.c),half3=q.d<=3.5;if(q.d>7.5||(half3?a<=0:a<=1))return null;const c=half3?a/2:a-1,k=c/q.d,b=Math.max(1,need(q.d,q.h)),n=Math.floor((b+1)*2+1e-6)/2,sg=Math.sign(q.c);
   return[k,Math.round(k*20)/20].every(k=>sim(q,sg,k,n).holed)?{c,k,n,b,half:half3}:null}
