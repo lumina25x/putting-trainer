@@ -30,13 +30,15 @@ button:disabled,select:disabled{opacity:.45;cursor:default}
 .go{background:var(--ball);color:#1d1a00;font-weight:700;font-size:18px}
 #gear svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 #gear{flex:none;width:44px;padding:0;display:grid;place-items:center;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft)}
-#gear[aria-expanded=true]{background:var(--ink);color:var(--deep)}
 select,input[type=number]{min-height:44px;background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:16px}
-.set{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:var(--panel);border-radius:12px;padding:12px;margin-bottom:8px;font-size:14px}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;padding:0 16px calc(18px + env(safe-area-inset-bottom,0px));font-size:15px}
+#sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:480px;max-height:80%;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);color:var(--ink);border-radius:18px 18px 0 0;animation:up .2s ease-out}#sheet::backdrop{background:#04120b66}
+@keyframes up{from{transform:translateY(60%);opacity:.4}}@media(prefers-reduced-motion:reduce){#sheet{animation:none}}
+.sh{display:flex;justify-content:space-between;align-items:center;padding:10px 8px 6px 16px}.sh h2{font-size:22px}.sh button{width:44px;padding:0;display:grid;place-items:center;background:none}.sh svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .set select{width:100%}
-.ck{grid-column:1/-1;display:flex;gap:8px;align-items:center}
+.ck{grid-column:1/-1;display:flex;gap:10px;align-items:center;min-height:32px}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--ball)}
-.rst{grid-column:1/-1;display:flex;gap:8px;align-items:center;justify-content:space-between}.rst span{flex:1;line-height:1.35}.rst button{background:var(--deep);font-size:15px;flex:none}.rst .del{background:#b3372a;color:#fff}.rst>button:only-child{flex:1}
+.rst{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;margin-top:4px;display:flex;gap:8px;align-items:center;justify-content:space-between}.rst span{flex:1;line-height:1.35}.rst button{background:var(--deep);font-size:15px;flex:none}.rst .del{background:#b3372a;color:#fff}.rst>button:only-child{flex:1}
 .chips{flex:1;display:flex;gap:4px}
 .chips button{flex:1 1 auto;font-size:14px;padding-inline:2px;white-space:nowrap}
 [aria-pressed=true]{background:var(--ink)!important;color:var(--deep)}
@@ -123,7 +125,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ball)}
 .out span{font-size:14px}
 .out .num{display:block;font-size:clamp(34px,11vw,46px);white-space:nowrap}
 .out p{grid-column:1/-1;margin:4px 0 0;font-size:14px;min-height:21px}
-#kmat{flex:1 1 90px;min-height:84px;max-height:200px}
+#kmat{flex:0 1 auto;aspect-ratio:360/140;min-height:80px;max-height:18vh}
 .kf{display:grid;grid-template-columns:1.2fr 1.2fr 1fr;gap:6px}
 .kf button{text-align:left;line-height:1.15;min-height:56px;border:2px solid transparent}
 .kf span{display:block;font-size:13px;color:var(--soft)}
@@ -134,9 +136,9 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ball)}
 .kc{display:grid;grid-template-columns:1.1fr .8fr 1.3fr .8fr .8fr 1.1fr;gap:6px;align-items:center;text-align:center;background:#1d4a75;border-radius:14px;padding:7px;margin-block:3px}
 .kc button{padding:4px 2px;font-size:15px;background:#33699c}.kc span{display:block;font-size:12px;line-height:1.2;color:#cfe3f7}
 .kc .num{font-size:23px;white-space:nowrap}
-.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.pad button{font-size:22px;padding:0;min-height:46px}
-.pad .w{font-size:15px}
+.pad{flex:1 0 auto;max-height:320px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(46px,1fr);gap:6px}
+.pad button{font-size:26px;padding:0}
+.pad .w{font-size:17px}
 #guide{display:grid;gap:30px;padding-block:8px 36px}
 #guide h2{font-size:27px;margin-bottom:10px}
 #guide p{margin:0 0 10px}
@@ -154,18 +156,14 @@ th,td{padding:8px 5px;border-bottom:1px solid var(--line);text-align:left}
 th{color:var(--soft);font-weight:500;font-size:14px}
 .tips{margin:0;padding-left:20px;display:grid;gap:8px}
 @media(max-width:345px){header{padding-inline:8px;gap:4px}.chips{gap:3px}.chips button{font-size:13px;padding-inline:0}#gear{width:38px}}
-@media(max-height:750px){.pad{grid-template-columns:repeat(6,minmax(0,1fr))}.pad button{min-height:48px}.pad .w{font-size:14px}.screen{flex-basis:210px}#mat{max-height:98px}.play{gap:5px}
+/* 낮은 화면은 네 칸 세 줄(오른쪽 줄에 새 퍼팅, 지우기, 0), 더 낮으면 여섯 칸 두 줄 */
+@media(min-height:701px) and (max-height:800px){.pad{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row dense}.pad [data-n=C]{grid-area:1/4}.pad [data-n=B]{grid-area:2/4}.pad [data-n="0"]{grid-area:3/4}}
+@media(max-height:700px){.pad{grid-template-columns:repeat(6,minmax(0,1fr))}.pad button{font-size:22px}.pad .w{font-size:14px}}@media(max-height:660px){#kmat{max-height:14vh}}
+@media(max-height:750px){.screen{flex-basis:210px}#mat{max-height:98px}.play{gap:5px}
 .free:not([hidden])~.play:has(#pull:not([hidden])) .screen{flex-basis:176px}.free:not([hidden])~.play #pull:not([hidden]){height:98px}.free:not([hidden])~.play:has(#pull:not([hidden])) #live{display:none}}
 </style></head><body>
-<div class="app"><header><h1>세컵퍼팅</h1><div class="chips" id="chips" role="group" aria-label="연습 종류"></div><button id="gear" aria-expanded="false" aria-controls="setbar" aria-label="설정" title="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.1 5.0L10.3 2.1L13.7 2.1L13.9 5.0L15.6 5.6L17.8 3.8L20.2 6.2L18.4 8.4L19.0 10.1L21.9 10.3L21.9 13.7L19.0 13.9L18.4 15.6L20.2 17.8L17.8 20.2L15.6 18.4L13.9 19.0L13.7 21.9L10.3 21.9L10.1 19.0L8.4 18.4L6.2 20.2L3.8 17.8L5.6 15.6L5.0 13.9L2.1 13.7L2.1 10.3L5.0 10.1L5.6 8.4L3.8 6.2L6.2 3.8L8.4 5.6Z"/><circle cx="12" cy="12" r="3.2"/></svg></button></header>
+<div class="app"><header><h1>세컵퍼팅</h1><div class="chips" id="chips" role="group" aria-label="연습 종류"></div><button id="gear" aria-haspopup="dialog" aria-label="설정" title="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.1 5.0L10.3 2.1L13.7 2.1L13.9 5.0L15.6 5.6L17.8 3.8L20.2 6.2L18.4 8.4L19.0 10.1L21.9 10.3L21.9 13.7L19.0 13.9L18.4 15.6L20.2 17.8L17.8 20.2L15.6 18.4L13.9 19.0L13.7 21.9L10.3 21.9L10.1 19.0L8.4 18.4L6.2 20.2L3.8 17.8L5.6 15.6L5.0 13.9L2.1 13.7L2.1 10.3L5.0 10.1L5.6 8.4L3.8 6.2L6.2 3.8L8.4 5.6Z"/><circle cx="12" cy="12" r="3.2"/></svg></button></header>
 <main>
-<div class="set" id="setbar">
-<label>그린 빠르기<select id="green"><option value="vf">매우 빠름</option><option value="f">빠름</option><option value="sf">약간 빠름</option><option value="n">보통</option></select></label>
-<label>거리 공식<select id="form"><option value="han">기본 공식 (2025년)</option><option value="p20">20% 공식</option></select></label>
-<label class="ck"><input type="checkbox" id="flow" checked>격자 눈금을 좌우 경사 따라 흐르게</label>
-<label class="ck"><input type="checkbox" id="snd" checked>효과음과 진동</label>
-<label class="ck"><input type="checkbox" id="pullc" checked>당겨치기 (끄면 버튼으로 치기)</label>
-<div class="rst" id="rst"></div></div>
 <div class="free" id="free">
 <label>거리 (m)<input type="number" id="fd" min="2" max="18" step="0.01" value="6" inputmode="decimal"></label>
 <label>높이 (최대 1)<input type="number" id="fh" min="0" max="1" step="0.01" value="0.2" inputmode="decimal"></label>
@@ -252,6 +250,14 @@ th{color:var(--soft);font-weight:500;font-size:14px}
 <p style="margin-top:12px">골프존과 관련 없는 비공식 연습 도구라 실제 기계와 다를 수 있습니다. 보통 그린은 최신 공식 자료가 없어 약간 빠름과 똑같이 계산하고 볼스피드는 추정했습니다. 튕기는 기준은 퍼팅 연구 값으로 계산했습니다.</p></details>
 </article>
 </main>
+<dialog id="sheet" aria-labelledby="sheett"><div class="sh"><h2 id="sheett">설정</h2><button id="shx" aria-label="설정 닫기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="set" id="setbar">
+<label>그린 빠르기<select id="green"><option value="vf">매우 빠름</option><option value="f">빠름</option><option value="sf">약간 빠름</option><option value="n">보통</option></select></label>
+<label>거리 공식<select id="form"><option value="han">기본 공식 (2025년)</option><option value="p20">20% 공식</option></select></label>
+<label class="ck"><input type="checkbox" id="flow" checked>격자 눈금을 좌우 경사 따라 흐르게</label>
+<label class="ck"><input type="checkbox" id="snd" checked>효과음과 진동</label>
+<label class="ck"><input type="checkbox" id="pullc" checked>당겨치기 (끄면 버튼으로 치기)</label>
+<div class="rst" id="rst"></div></div></dialog>
 <nav aria-label="화면"><a href="#practice"><svg viewBox="0 0 24 24"><path d="M10 20V4l8 3.5L10 11"/><ellipse cx="10" cy="20" rx="6" ry="1.6"/></svg>연습장</a><a href="#game"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9.5 2h5"/></svg>게임모드</a><a href="#stats"><svg viewBox="0 0 24 24"><path d="M5 20v-6M12 20V9M19 20V4"/></svg>기록</a><a href="#calc"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.1M12 12h.1M15.5 12h.1M8.5 16.5h.1M12 16.5h.1M15.5 16.5h.1"/></svg>계산기</a><a href="#guide"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>안내서</a></nav></div>
 <script>
 {
@@ -533,9 +539,9 @@ function live(){const s=cur(),c=s.c,q=s.q,pr=s===P,k=cellsOf(c);
 function render(){const g=view==='game',s=cur(),playing=view==='practice'||g&&['aim','roll','done'].includes(G.ph),busy=g&&playing;document.body.className=busy?'busy':'';
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('guide').hidden=view!=='guide';$('calc').hidden=view!=='calc';$('chips').hidden=view!=='practice';document.querySelector('h1').hidden=view==='practice';document.querySelector('header').hidden=busy;
-  $('gear').setAttribute('aria-expanded',setOpen);if(!setOpen)rs=0;rstUI();if(view==='calc')calc();
+  if(!setOpen)rs=0;rstUI();if(view==='calc')calc();
  $('free').hidden=view!=='practice'||drill!=='free';
-  $('menu').hidden=!(g&&G.ph==='menu');$('end').hidden=!(g&&G.ph==='end');$('play').hidden=!playing;$('setbar').hidden=!setOpen||busy;
+  $('menu').hidden=!(g&&G.ph==='menu');$('end').hidden=!(g&&G.ph==='end');$('play').hidden=!playing;const so=setOpen&&!busy,sh=$('sheet');$('setbar').hidden=!so;if(so&&!sh.open)sh.showModal();else if(!so&&sh.open)sh.close();
   $('green').value=S.green;$('form').value=S.form;$('flow').checked=S.flow;$('snd').checked=S.snd;$('pullc').checked=S.pull;$('how').hidden=!S.pull;
   if(view==='practice')$('chips').innerHTML=DR.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===drill}">${n}</button>`).join('');
   $('stats').hidden=view!=='stats';if(view==='stats')stats();if(view==='guide')guide();
@@ -648,7 +654,9 @@ const FI=['d','h','s','c'];for(const p of['f']){if(S[p])FI.forEach((i,n)=>$(p+i)
 function route(){pl=null;const h=location.hash.slice(1),was=view;view=['practice','game','stats','calc','guide'].includes(h)?h:'practice';for(const s of[P,G])if(s.ph==='roll'){cancelAnimationFrame(raf);s.ph='done';cv.style.transform=''}if(was==='game'&&view!=='game'){G.ph='menu'}render()}
 $('stats').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.t){tl=b.dataset.t;stats()}else if(b){drill=b.dataset.k;newP();location.hash='practice'}};
 addEventListener('hashchange',()=>{setOpen=false;route();document.querySelector('main').scrollTop=0});
-$('gear').onclick=()=>{setOpen=!setOpen;render()};cv.onclick=()=>{if(cur().ph==='roll')skip++};
+$('gear').onclick=()=>{setOpen=!setOpen;render()};
+/* 설정 창: X, 바깥, Esc로 닫는다. 바꾼 값은 바로 적용되어 저장 단추가 없다 */
+const shut=()=>{if(setOpen){setOpen=false;render()}};$('shx').onclick=shut;$('sheet').onclose=shut;$('sheet').onclick=e=>{if(e.target===$('sheet'))shut()};cv.onclick=()=>{if(cur().ph==='roll')skip++};
 const ro=new ResizeObserver(()=>{const s=cur();if(!$('play').hidden&&s.ph!=='roll')draw(s,s.ph==='done'?s.r.end:null)});ro.observe(cv);
 let shown=0;const flow=t=>{requestAnimationFrame(flow);if(!S.flow||t-shown<31||document.hidden||$('play').hidden)return;const s=cur();if(s.ph==='roll'||!s.q||!s.q.c)return;shown=t;draw(s,s.ph==='done'?s.r.end:null)};requestAnimationFrame(flow);
 function start(d){if(d&&d.drill)drill=d.drill;newP();if(d&&d.G&&d.G.q){Object.assign(G,d.G);if(['roll','done'].includes(G.ph)){G.r=G.none?noShot(G.q):sim(G.q,G.c.side,cellsOf(G.c),G.c.hit)}if(!LV.some(l=>l[0]===G.lv))Object.assign(G,{ph:'menu',lv:'free',log:[],score:0,i:0})}
