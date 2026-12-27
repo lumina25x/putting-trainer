@@ -161,7 +161,7 @@ th{color:var(--soft);font-weight:500;font-size:14px}
 <label>그린 빠르기<select id="green"><option value="vf">매우 빠름</option><option value="f">빠름</option><option value="sf">약간 빠름</option><option value="n">보통</option></select></label>
 <label>거리 공식<select id="form"><option value="han">골프존 공식 (2025년)</option><option value="lee">20% 공식</option></select></label>
 <label class="ck"><input type="checkbox" id="flow" checked>격자 눈금을 좌우 경사 따라 흐르게</label>
-<label class="ck"><input type="checkbox" id="snd" checked>효과음</label>
+<label class="ck"><input type="checkbox" id="snd" checked>효과음과 진동</label>
 <label class="ck"><input type="checkbox" id="pullc" checked>당겨치기 (끄면 버튼으로 치기)</label>
 <div class="rst" id="rst"></div></div>
 <div class="free" id="free">
@@ -358,11 +358,11 @@ let skip=0,pl=null;const FX=1500;
 function roll(s,r,q,c){let t0x=0,hitDone=false,struck=false;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,SW=r.pull?130:420,t0=performance.now(),far=r.holed||r.bounce?1+Math.max(0,r.over)/r.n:r.end;
   const T=clamp(2*q.d*far/speed(c.hit)*650,900,5200),n=r.n,tab=[0],NS=200,tCup=(()=>{let t=0;for(let i=0;i<NS;i++){const s=(i+.5)/NS*far,g=s<1?s-prof(q,s):0;t+=1/Math.sqrt(Math.max(.012*n,n*(far-s)+(n-q.d)*g*Math.min(1,(far-s)/.25)));tab.push(t)}for(let i=0;i<=NS;i++)tab[i]*=T/t;return r.holed||r.bounce?tab[Math.min(NS,Math.ceil(NS/far))]:T})(),TB=r.bounce?500+650*Math.sqrt(r.go):0,tHit=tCup+TB,posAt=t=>{let a=0,b=NS;while(b-a>1){const c=a+b>>1;tab[c]<=t?a=c:b=c}return(a+clamp((t-tab[a])/(tab[b]-tab[a]),0,1))/NS*far},DROP=r.holed?420:250,HOLD=r.holed?FX-350:0,HIT=tHit+DROP*.45;skip=0;cv.style.transform='';cancelAnimationFrame(raf);
   const step=now=>{let t=now-t0-SW+t0x;if(cur()!==s||s.ph!=='roll'){cv.style.transform='';return}
-    if(!struck&&t>=0){struck=true;hitSound(c.hit)}
+    if(!struck&&t>=0){struck=true;hitSound(c.hit);tap(c.hit)}
     if(skip===1&&r.holed&&t<tHit){t0x+=tHit-t;t=tHit;skip=0}
     if(skip||t>=tHit+DROP+HOLD+350){s.ph='done';cv.style.transform='';render();return}
-    const b=r.holed&&t>=HIT?t-HIT:null;if(r.bounce&&t>=tCup&&!hitDone){hitDone=true;rimSound();if(navigator.vibrate)try{navigator.vibrate(45)}catch(e){}}
-    if(b!=null&&!hitDone){hitDone=true;cupSound();if(navigator.vibrate)try{navigator.vibrate([60,40,30,40,90])}catch(e){}}
+    const b=r.holed&&t>=HIT?t-HIT:null;if(r.bounce&&t>=tCup&&!hitDone){hitDone=true;rimSound();buzz(45)}
+    if(b!=null&&!hitDone){hitDone=true;cupSound();buzz([60,40,30,40,90])}
     const at=t<0?0:t>=tHit?r.end:r.bounce&&t>tCup?1+(r.end-1)*(1-(1-(t-tCup)/TB)**2):Math.min(r.bounce?1:r.end,posAt(t)),hb=r.bounce?t-tCup:-1,hop=hb<0?0:hb<340?(.12+.05*Math.min(3,r.over))*4*hb/340*(1-hb/340):hb<520?.05*4*(hb-340)/180*(1-(hb-340)/180):0,out=clamp((t-tHit-DROP-HOLD)/350,0,1),near=clamp((at-.08)/.8,0,1);
     draw(s,at,{sw:t<240&&!(r.pull&&t<0)?r.pull?1+t/420:clamp((t+SW)/SW,0,1.6):null,po:r.pull&&t<0?-t/SW*r.pull*1.5:null,drop:r.holed&&t>tHit?clamp((t-tHit)/DROP,0,1):0,t,cam:near*near*(3-2*near)*(1-out),boom:b,calm,hop});
     if(b!=null&&!calm){const k=Math.max(0,1-b/420);cv.style.transform=k?`translate(${(Math.sin(b*.09)*7*k).toFixed(1)}px,${(Math.cos(b*.075)*6*k).toFixed(1)}px) scale(${(1+.07*k).toFixed(3)})`:''}
@@ -487,6 +487,8 @@ function boom(h,b,W,H,calm){const x=h[0],y=h[1],R=Math.min(W,H),e=v=>1-(1-clamp(
 /* 소리: 컵에 떨어지는 통 소리 뒤에 짧은 화음. 파일 없이 그 자리에서 만든다 */
 let ac=null;const wake=()=>{if(!S.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}};
 function tone(f,t,len,vol,type,to){const t0=ac.currentTime+t,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(to)o.frequency.exponentialRampToValueAtTime(to,t0+len);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+Math.min(.006,len/8));g.gain.exponentialRampToValueAtTime(.0001,t0+len);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+len+.02)}
+/* 진동: 칠 때는 세기에 따라 15~30ms로 짧게 */
+const buzz=p=>{if(S.snd&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}},tap=m=>buzz(Math.round(clamp(14+m*.8,15,30)));
 const canPlay=()=>S.snd&&ac&&ac.state==='running';
 /* 퍼터에 맞는 딱 소리: 짧은 잡음에 금속 울림을 얹는다. 세게 칠수록 조금 크다 */
 function hitSound(m){if(!canPlay())return;const v=clamp(.5+m/30,.55,1),N=ac.sampleRate*.03|0,b=ac.createBuffer(1,N,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<N;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/N*9);
@@ -625,7 +627,7 @@ $('lv').onclick=e=>{const b=e.target.closest('button');if(b)startG(b.dataset.l)}
 $('end').onclick=e=>{const i=e.target.id;if(i==='re')startG(G.lv);if(i==='tomenu'){G.ph='menu';render()}if(i==='wk'){drill=e.target.dataset.k;newP();location.hash='practice'}};
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b){drill=b.dataset.k;newP()}};
 $('green').onchange=e=>{S.green=e.target.value;save();P.ph!=='aim'?newP():render()};$('form').onchange=e=>{S.form=e.target.value;save();P.ph!=='aim'?newP():render()};
-$('snd').onchange=e=>{S.snd=e.target.checked;save();if(S.snd){wake();setTimeout(()=>hitSound(8),120);setTimeout(cupSound,600)}};
+$('snd').onchange=e=>{S.snd=e.target.checked;save();if(S.snd){wake();setTimeout(()=>{hitSound(8);tap(8)},120);setTimeout(cupSound,600)}};
 /* 기록 초기화: 브라우저 확인창은 막히는 곳이 있어 버튼 자리에서 한 번 더 묻는다 */
 let rs=0;const hasRec=()=>Object.values(S.st).some(a=>a.length)||Object.keys(S.rec).length>0;
 function rstUI(){$('rst').innerHTML=rs===1?'<span>성공률과 최고 기록을 모두 지울까요? 되돌릴 수 없습니다.</span><button data-r="0">취소</button><button class="del" data-r="2">지우기</button>':`<button data-r="1" ${rs===2||!hasRec()?'disabled':''}>${rs===2?'기록을 지웠습니다':hasRec()?'기록 초기화':'지울 기록이 없습니다'}</button>`}
