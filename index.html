@@ -500,8 +500,9 @@ function boom(h,b,W,H,calm){const x=h[0],y=h[1],R=Math.min(W,H),e=v=>1-(1-clamp(
 /* 소리: 컵에 떨어지는 통 소리 뒤에 짧은 화음. 파일 없이 그 자리에서 만든다 */
 let ac=null;const wake=()=>{if(!S.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}};
 function tone(f,t,len,vol,type,to){const t0=ac.currentTime+t,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(to)o.frequency.exponentialRampToValueAtTime(to,t0+len);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+Math.min(.006,len/8));g.gain.exponentialRampToValueAtTime(.0001,t0+len);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+len+.02)}
-/* 진동: 칠 때는 세기에 따라 15~30ms로 짧게 */
-const buzz=p=>{if(S.snd&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}},tap=m=>buzz(Math.round(clamp(14+m*.8,15,30)));
+/* 진동: 칠 때는 세기에 따라 40~60ms. 더 짧으면 모터가 돌기 전에 끝나 느껴지지 않는다.
+   안드로이드 앱에서는 앱이 넣어 준 Haptic을 쓴다(웹 진동은 휴대폰의 터치 진동 설정에 막힌다) */
+const buzz=p=>{if(!S.snd)return;try{window.Haptic?Haptic.buzz(String(p)):navigator.vibrate&&navigator.vibrate(p)}catch(e){}},tap=m=>buzz(Math.round(clamp(38+m*1.4,40,60)));
 const canPlay=()=>S.snd&&ac&&ac.state==='running';
 /* 퍼터에 맞는 딱 소리: 짧은 잡음에 금속 울림을 얹는다. 세게 칠수록 조금 크다 */
 function hitSound(m){if(!canPlay())return;const v=clamp(.5+m/30,.55,1),N=ac.sampleRate*.03|0,b=ac.createBuffer(1,N,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<N;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/N*9);
