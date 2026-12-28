@@ -272,7 +272,8 @@ let S={flow:true,snd:true,pull:true,green:'vf',form:'han',st:{dir:[],up:[],down:
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));if(S.form==='lee')S.form='p20'}catch(e){}
 /* 저장된 기록 일부가 깨져 있어도 화면이 멈추지 않게, 깨진 항목만 기본값으로 되돌린다 */
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};S.st=obj(S.st);for(const k in KN)if(!Array.isArray(S.st[k]))S.st[k]=[];
-S.top=obj(S.top);for(const k in S.top)if(!Array.isArray(S.top[k]))delete S.top[k];if(!['vf','f','sf','n'].includes(S.green))S.green='vf';if(S.form!=='p20')S.form='han';
+for(const k in S.st)if(Array.isArray(S.st[k]))S.st[k]=S.st[k].filter(v=>[0,1,true,false].includes(v));else delete S.st[k];
+S.top=obj(S.top);for(const k in S.top)if(Array.isArray(S.top[k]))S.top[k]=S.top[k].filter(x=>x&&[x.id,x.score,x.st].every(Number.isInteger)&&x.id>0&&x.id<864e13&&x.st>=0);else delete S.top[k];if(!['vf','f','sf','n'].includes(S.green))S.green='vf';if(S.form!=='p20')S.form='han';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ---- 퍼팅 공식 ---- */
@@ -362,7 +363,7 @@ const lose=()=>{G.miss++;G.gain=0;G.over=G.miss>=lives()};
 /* 내 기록 톱 10: 한 판이 한 줄. 넣을 때마다 고쳐 두어 중간에 나가도 남는다 */
 const topOf=lv=>S.top[lv]||(S.top[lv]=[]);
 function keepTop(){const t=topOf(G.lv).filter(x=>x.id!==G.id),x={id:G.id,score:G.score,st:G.log.filter(l=>l.holed).length};t.push(x);t.sort((a,b)=>a.score-b.score||b.st-a.st||a.id-b.id);t.length=Math.min(10,t.length);S.top[G.lv]=t;G.rank=t.indexOf(x);tl=G.lv}
-const goNext=()=>{if(G.r&&G.r.holed)G.i++;nextG()},stopG=()=>{G.ph='end';render()};
+const goNext=()=>{if(G.r&&G.r.holed)G.i++;nextG()},stopG=()=>{pl=null;G.ph='end';render()};
 function nextG(){G.at=performance.now();G.q=stage();G.c=ctl(G.q);G.none=false;G.ph='aim';G.r=null;G.t=lim();render()}
 const lim=()=>LV.find(l=>l[0]===G.lv)[1];
 
@@ -586,7 +587,9 @@ function guide(){const row=(h,b)=>`<tr>${h?`<th>${b.join('</th><th>')}</th>`:`<t
   $('tmax').textContent=`똑바로 쳐도 매우 빠름 ${f1(maxOver('vf'))}m, 보통 ${f1(maxOver('n'))}m 길게까지입니다.`}
 
 /* ---- 타석용 계산기 ---- */
-S.k=Object.assign({d:'733',h:'13',u:-1,c:5,s:-1,p:false},S.k);let kf='d',fresh=true;
+{const D={d:'733',h:'13',u:-1,c:5,s:-1,p:false},k=S.k=Object.assign({...D},obj(S.k)),n=(v,m)=>typeof v==='string'&&v.length<=m&&!/\D/.test(v),one=v=>v===1||v===-1;
+  for(const[i,ok]of Object.entries({d:n(k.d,4),h:n(k.h,3),u:one(k.u),s:one(k.s),c:Number.isFinite(k.c)&&k.c>=0&&k.c<=30,p:typeof k.p==='boolean'}))if(!ok)k[i]=D[i]}
+let kf='d',fresh=true;
 $('pad').innerHTML=['1','2','3','4','5','6','7','8','9','C','0','B'].map(k=>`<button data-n="${k}" ${k>'9'?'class="w"':''}>${{C:'새 퍼팅',B:'지우기'}[k]||k}</button>`).join('');
 const cm=v=>(+v||0)/100;
 function calc(){const k=S.k,d=cm(k.d),h=cm(k.h)*k.u;let c=k.c,plus=0,tip='';
